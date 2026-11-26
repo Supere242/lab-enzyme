@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio · Enzimología Aplicada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   CUADERNO DE LABORATORIO · ENZIMOLOGÍA APLICADA
+   Estética accesible y limpia: tipografía Lexend 18px, interlineado 1.7,
+   pestañas codificadas por color y soporte nativo para modo claro y oscuro.
+   ========================================================================== */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #15131f);
+  --ink: light-dark(#1d1b2e, #ece9f6);
+  --soft: light-dark(#5b5770, #b3aec8);
+  --line: light-dark(#e4e1ee, #2d2a3d);
+  --panel: light-dark(#f7f6fb, #1d1a2a);
+
+  /* Paleta de acentos por módulo */
+  --enz: light-dark(#ff7a6b, #ff8f82); --enz-bg: light-dark(#ffe9e5, #3a1f1c);
+  --tea: light-dark(#0e9c8a, #3fd1bd); --tea-bg: light-dark(#dcf6f1, #103430);
+  --esp: light-dark(#7b5cff, #9d86ff); --esp-bg: light-dark(#ece7ff, #241d44);
+  --par: light-dark(#e0399a, #ff5fb4); --par-bg: light-dark(#ffe3f2, #3a1229);
+  --lip: light-dark(#e8a400, #ffc23d); --lip-bg: light-dark(#fff3cc, #372a08);
+
+  /* Cajas semánticas */
+  --blue: light-dark(#2f7fe0, #6aa8ff); --blue-bg: light-dark(#e4f0ff, #14263f);
+  --red: light-dark(#d93a3a, #ff7070); --red-bg: light-dark(#ffe6e6, #3d1717);
+  --yel: light-dark(#fff6c7, #2f2a10);
+
+  /* Módulo activo por defecto */
+  --mod: var(--enz);
+  --mod-bg: var(--enz-bg);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 78px; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 18px/1.7 "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+  overflow-x: clip;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Clases temáticas dinámicas según pestaña activa */
+body.m-home { --mod: var(--enz); --mod-bg: var(--enz-bg); }
+body.m-tea  { --mod: var(--tea); --mod-bg: var(--tea-bg); }
+body.m-esp  { --mod: var(--esp); --mod-bg: var(--esp-bg); }
+body.m-enz  { --mod: var(--enz); --mod-bg: var(--enz-bg); }
+body.m-par  { --mod: var(--par); --mod-bg: var(--par-bg); }
+body.m-lip  { --mod: var(--lip); --mod-bg: var(--lip-bg); }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--mod);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+b, strong { font-weight: 700; }
+em {
+  font-style: normal;
+  font-weight: 600;
+  background: var(--yel);
+  padding: 0 0.24em;
+  border-radius: 5px;
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
+  background: color-mix(in srgb, var(--panel) 85%, var(--line));
+  padding: 0.12em 0.36em;
+  border-radius: 6px;
+}
+img, svg { max-width: 100%; }
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+h1 { font-size: clamp(30px, 4.8vw, 46px); }
+h2 { font-size: clamp(23px, 3.2vw, 31px); margin-top: 6px; }
+h3 { font-size: 21px; margin: 26px 0 8px; }
+h4 { font-size: 18px; margin: 18px 0 6px; }
+p  { margin: 10px 0; }
+ul, ol { padding-left: 1.35em; margin: 10px 0; }
+li { margin: 6px 0; }
+
+/* Barra superior fija */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.top .bar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px max(3vw, 12px);
+  max-width: 1260px;
+  margin: 0 auto;
+}
+.top nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+.tab-btn {
+  flex: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+.tab-btn:hover { transform: translateY(-1px); }
+.tab-btn.home { color: var(--enz); background: var(--panel); }
+.tab-btn.tea  { background: var(--tea-bg); }
+.tab-btn.esp  { background: var(--esp-bg); }
+.tab-btn.enz  { background: var(--enz-bg); }
+.tab-btn.par  { background: var(--par-bg); }
+.tab-btn.lip  { background: var(--lip-bg); }
+.tab-btn[aria-current="page"] {
+  border-color: var(--mod);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--mod) 25%, transparent);
+}
+
+.theme-btn {
+  flex: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 40px;
+}
+.tab-btn:focus-visible, .btn:focus-visible, summary:focus-visible, .theme-btn:focus-visible {
+  outline: 3px solid var(--mod);
+  outline-offset: 2px;
+}
+
+/* Sistema de vistas SPA (pestañas instantáneas) */
+.view { display: none; }
+.view.active { display: block; animation: viewFade 0.22s ease; }
+@keyframes viewFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Cabecera Hero */
+.hero {
+  background: var(--mod-bg);
+  padding: clamp(26px, 4vw, 48px) max(5vw, 16px);
+  border-bottom: 1px solid color-mix(in srgb, var(--mod) 22%, transparent);
+}
+.hero .in {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 44px);
+  align-items: center;
+}
+.hero p.lead { font-size: 19px; max-width: 38em; }
+.hero .pic {
+  background: var(--bg);
+  border-radius: 22px;
+  padding: 16px;
+  border: 2px solid color-mix(in srgb, var(--mod) 35%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--mod) 12%, transparent);
+}
+.tag {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mod);
+  margin-bottom: 8px;
+}
+@media (max-width: 820px) {
+  .hero .in { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Índice interno por sección */
+.toc {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px max(5vw, 16px) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.toc a {
+  text-decoration: none;
+  font-size: 15px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-weight: 600;
+}
+.toc a:hover { border-color: var(--mod); }
+
+/* Contenedor principal y secciones */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px) 60px;
+}
+section.sec {
+  padding-top: 34px;
+  margin-top: 30px;
+  border-top: 3px solid var(--mod-bg);
+}
+.num {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: var(--mod);
+  color: #fff;
+  font-weight: 700;
+  font-size: 19px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+.cols > .txt { max-width: none; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+.txt { max-width: 50em; }
+
+/* Cajas didácticas */
+.box {
+  border-radius: 16px;
+  padding: 15px 19px;
+  margin: 16px 0;
+  border: 2px solid transparent;
+}
+.box > .lab {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.facil { background: var(--blue-bg); border-color: color-mix(in srgb, var(--blue) 32%, transparent); }
+.facil > .lab { color: var(--blue); }
+.ojo { background: var(--red-bg); border-color: color-mix(in srgb, var(--red) 32%, transparent); }
+.ojo > .lab { color: var(--red); }
+.form { background: var(--yel); border-color: color-mix(in srgb, var(--lip) 45%, transparent); }
+.form > .lab { color: light-dark(#8a6200, #ffc23d); }
+.ej { background: var(--tea-bg); border-color: color-mix(in srgb, var(--tea) 32%, transparent); }
+.ej > .lab { color: var(--tea); }
+.mem { background: var(--mod-bg); border-color: color-mix(in srgb, var(--mod) 35%, transparent); }
+.mem > .lab { color: var(--mod); }
+
+/* Fórmulas matemáticas */
+.eq {
+  font-size: 19px;
+  font-weight: 600;
+  padding: 8px 0;
+  overflow-x: auto;
+}
+.eq small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  margin: 0 0.22em;
+}
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 0.25em; }
+.frac > span { padding: 0 0.25em; line-height: 1.3; }
+
+/* Listas numeradas de pasos */
+ol.steps { list-style: none; padding: 0; counter-reset: s; }
+ol.steps > li {
+  counter-increment: s;
+  position: relative;
+  padding: 10px 0 10px 52px;
+  margin: 0;
+  border-bottom: 1px dashed var(--line);
+}
+ol.steps > li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mod-bg);
+  color: var(--mod);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mod);
+  font-size: 16px;
+}
+
+/* Tablas responsivas */
+.scroll {
+  overflow-x: auto;
+  margin: 14px 0;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 16px;
+  line-height: 1.45;
+}
+th { text-align: left; background: var(--mod-bg); font-weight: 700; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  table { font-size: 14px; }
+  th, td { padding: 7px 8px; }
+}
+
+/* Figuras SVG */
+figure {
+  margin: 16px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px;
+}
+figure svg, .pic svg { display: block; width: 100%; height: auto; color: var(--ink); }
+figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; line-height: 1.5; }
+svg text { font-family: "Lexend", system-ui, sans-serif; fill: currentColor; }
+
+/* Acordeones desplegables */
+details {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 4px 16px;
+  margin: 12px 0;
+  background: var(--bg);
+}
+details[open] { border-color: var(--mod); }
+summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 0;
+  min-height: 44px;
+  list-style-position: outside;
+}
+details .ans { padding: 8px 0 14px; border-top: 1px dashed var(--line); }
+.check {
+  margin-top: 26px;
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 16px 20px 20px;
+  border: 1px solid var(--line);
+}
+.check > h4 { color: var(--mod); margin-top: 4px; }
+.badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mod-bg);
+  color: var(--mod);
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* Tarjetas de inicio y checklist */
+.mods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16.5em, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.mod-card {
+  display: block;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  border-radius: 20px;
+  padding: 18px 20px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.mod-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.mod-card h3 { margin: 0 0 6px; }
+.mod-card p { margin: 0; font-size: 16px; line-height: 1.55; }
+.mod-card.tea { background: var(--tea-bg); border-color: var(--tea); }
+.mod-card.esp { background: var(--esp-bg); border-color: var(--esp); }
+.mod-card.enz { background: var(--enz-bg); border-color: var(--enz); }
+.mod-card.par { background: var(--par-bg); border-color: var(--par); }
+.mod-card.lip { background: var(--lip-bg); border-color: var(--lip); }
+.mod-card .go { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 15px; }
+
+.chk label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px dashed var(--line);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.chk input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 2px;
+  accent-color: var(--enz);
+}
+.chk input:checked + span { text-decoration: line-through; color: var(--soft); }
+.bar {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 10px 0 4px;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--enz);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* Botones de navegación inferior y cronómetro */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 0;
+  background: var(--mod);
+  color: #fff;
+  min-height: 44px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.06); }
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 40px;
+}
+.meta { font-size: 15px; color: var(--soft); }
+.big { font-size: clamp(26px, 3.8vw, 38px); font-weight: 700; line-height: 1.1; }
+
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  background: var(--lip);
+  color: #1d1b2e;
+  border-radius: 18px;
+  padding: 14px 18px;
+  margin: 16px 0;
+}
+.timer .big { color: #1d1b2e; font-variant-numeric: tabular-nums; min-width: 4.2em; }
+.timer button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  min-height: 44px;
+  cursor: pointer;
+  background: #1d1b2e;
+  color: #fff;
+}
+.timer button:hover { opacity: 0.9; }
+
+footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px max(5vw, 16px) 40px;
+  font-size: 15px;
+  color: var(--soft);
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details[open] .ans { animation: fade 0.25s ease; }
+  @keyframes fade {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+</style>
+</head>
+<body class="m-home">
+
+<!-- Barra de navegación fija superior -->
+<header class="top">
+  <div class="bar-in">
+    <nav aria-label="Módulos de Enzimología">
+      <button type="button" class="tab-btn home" data-tab="inicio" aria-current="page" onclick="switchTab('inicio')">Inicio</button>
+      <button type="button" class="tab-btn tea"  data-tab="purificacion" onclick="switchTab('purificacion')">1. Purificación y Gel</button>
+      <button type="button" class="tab-btn esp"  data-tab="bca" onclick="switchTab('bca')">2. Cuantificación BCA</button>
+      <button type="button" class="tab-btn enz"  data-tab="cinetica" onclick="switchTab('cinetica')">3. Actividad y Cinética</button>
+      <button type="button" class="tab-btn par"  data-tab="inhibicion" onclick="switchTab('inhibicion')">4. Inhibición y Titulación</button>
+      <button type="button" class="tab-btn lip"  data-tab="estabilidad" onclick="switchTab('estabilidad')">5. pH, Temp y Simulacro</button>
+    </nav>
+    <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
+  </div>
+</header>
+
+<!-- ========================================================================
+     PESTAÑA 0: INICIO
+     ======================================================================== -->
+<div id="view-inicio" class="view active">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Enzimología Aplicada · Guía Completa</span>
+        <h1>Todo Enzimología, explicado desde cero y con ejercicios resueltos</h1>
+        <p class="lead">Sin macromoléculas, directo a lo que te toman: purificación de scSLAC (IMAC y SEC), SDS-PAGE, cuantificación por BCA, actividad con ABTS, cinética de Michaelis-Menten, inhibición con tripsina/BPTI y estabilidad frente a pH y temperatura.</p>
+        <p class="meta">Navegá al instante por las 6 pestañas superiores, revisá los esquemas y abrí las cajas desplegables para verificar cada cálculo.</p>
+      </div>
+      <div class="pic" aria-label="Mapa de flujo de los 5 módulos de Enzimología">
+        <svg viewBox="0 0 520 310" role="img" aria-label="Flujo experimental completo: Purificación, BCA, Actividad y Cinética, Inhibición y Estabilidad">
+          <rect x="16" y="18" width="230" height="74" rx="14" fill="var(--tea-bg)" stroke="var(--tea)" stroke-width="2.5"/>
+          <text x="30" y="46" font-size="16" font-weight="700">1. Purificación y Gel</text>
+          <text x="30" y="70" font-size="14" fill="var(--soft)">IMAC Ni²⁺ · SEC · SDS-PAGE</text>
+
+          <rect x="274" y="18" width="230" height="74" rx="14" fill="var(--esp-bg)" stroke="var(--esp)" stroke-width="2.5"/>
+          <text x="288" y="46" font-size="16" font-weight="700">2. Cuantificación BCA</text>
+          <text x="288" y="70" font-size="14" fill="var(--soft)">Curva BSA · Outliers · Diluciones</text>
+
+          <line x1="246" y1="55" x2="268" y2="55" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="274,55 266,50 266,60" fill="currentColor"/>
+
+          <rect x="16" y="120" width="488" height="74" rx="14" fill="var(--enz-bg)" stroke="var(--enz)" stroke-width="2.5"/>
+          <text x="30" y="148" font-size="16" font-weight="700">3. Actividad Enzimática y Cinética (scSLAC + ABTS)</text>
+          <text x="30" y="172" font-size="14" fill="var(--soft)">Velocidad inicial v₀ · UI/mL · Km, Vmáx, Lineweaver-Burk, Hanes-Woolf y kcat</text>
+
+          <line x1="389" y1="92" x2="389" y2="114" stroke="currentColor" stroke-width="2.5"/>
+          <polygon points="389,120 384,112 394,112" fill="currentColor"/>
+
+          <rect x="16" y="220" width="230" height="74" rx="14" fill="var(--par-bg)" stroke="var(--par)" stroke-width="2.5"/>
+          <text x="30" y="248" font-size="16" font-weight="700">4. Inhibición y Titulación</text>
+          <text x="30" y="272" font-size="14" fill="var(--soft)">Tripsina · BPTI · Ki · Sitio activo</text>
+
+          <rect x="274" y="220" width="230" height="74" rx="14" fill="var(--lip-bg)" stroke="var(--lip)" stroke-width="2.5"/>
+          <text x="288" y="248" font-size="16" font-weight="700">5. pH, Temp y Simulacro</text>
+          <text x="288" y="272" font-size="14" fill="var(--soft)">Óptimo vs Estabilidad · Práctica</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="sec" style="border-top:0">
+      <h2><span class="num">1</span>Elegí el módulo para estudiar</h2>
+      <p class="txt">Cada pestaña tiene su propio color. Primero leé la explicación tranquila con su esquema, y después abrí los desplegables para verificar que te salgan los ejercicios.</p>
+      <div class="mods">
+        <button type="button" class="mod-card tea" onclick="switchTab('purificacion')">
+          <h3>1 · Purificación y SDS-PAGE</h3>
+          <p>IMAC con Ni²⁺ e imidazol, exclusión molecular (G-25), tabla de purificación, rendimiento, factor de purificación y lectura de geles.</p>
+          <span class="go">Entrar al módulo 1 →</span>
+        </button>
+        <button type="button" class="mod-card esp" onclick="switchTab('bca')">
+          <h3>2 · Cuantificación por BCA</h3>
+          <p>Fundamento a 562 nm, equivalentes de BSA, detección de puntos anómalos (outliers), regla del 15 % entre diluciones y límite de cuantificación.</p>
+          <span class="go">Entrar al módulo 2 →</span>
+        </button>
+        <button type="button" class="mod-card enz" onclick="switchTab('cinetica')">
+          <h3>3 · Actividad y Cinética</h3>
+          <p>Ensayo con ABTS a 420 nm, v₀ y meseta, UI/mL, Michaelis-Menten, linealizaciones (Lineweaver-Burk vs Hanes-Woolf) y cálculo de kcat.</p>
+          <span class="go">Entrar al módulo 3 →</span>
+        </button>
+        <button type="button" class="mod-card par" onclick="switchTab('inhibicion')">
+          <h3>4 · Inhibición y Titulación</h3>
+          <p>Diálisis reversibilidad, inhibición competitiva y no competitiva, cálculo de Ki, digestión de BSA por tripsina con BPTI y titulación de sitio activo.</p>
+          <span class="go">Entrar al módulo 4 →</span>
+        </button>
+        <button type="button" class="mod-card lip" onclick="switchTab('estabilidad')">
+          <h3>5 · pH, Temperatura y Simulacro</h3>
+          <p>Diferencia clave entre actividad óptima (2 min) y estabilidad (2 h), curvas scSLAC vs TvLAC y preguntas integradoras con cronómetro.</p>
+          <span class="go">Entrar al módulo 5 →</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2><span class="num">2</span>Hoja de ruta para estudiar hoy (Checklist)</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>Marcá cada bloque a medida que lo terminás (se guarda automáticamente):</p>
+          <div class="bar"><i id="pbar"></i></div>
+          <p class="meta" id="ptext">0 de 8 objetivos completados</p>
+          <div class="chk" id="checklist">
+            <label><input type="checkbox" data-k="c1"><span><b>1. IMAC y SEC:</b> Entender por qué scSLAC eluye en V₀ (2,8 mL) y el imidazol en Vt (7,2 mL), y por qué no se suman ambos eluidos en el balance.</span></label>
+            <label><input type="checkbox" data-k="c2"><span><b>2. Tabla de purificación y SDS-PAGE:</b> Calcular masa total, UI totales, actividad específica, rendimiento (%) y factor de purificación.</span></label>
+            <label><input type="checkbox" data-k="c3"><span><b>3. Curva BCA:</b> Saber detectar un outlier en la curva de BSA, descartar diluciones fuera de rango y aplicar la regla del 15 %.</span></label>
+            <label><input type="checkbox" data-k="c4"><span><b>4. Actividad con ABTS:</b> Convertir ΔAbs/min a UI/mL usando ε = 36 mM⁻¹cm⁻¹ = 0,036 µM⁻¹cm⁻¹ y los volúmenes de cubeta/pocillo.</span></label>
+            <label><input type="checkbox" data-k="c5"><span><b>5. Cinética y linealizaciones:</b> Distinguir Km de Vmáx y explicar por qué Lineweaver-Burk distorsiona más que Hanes-Woolf.</span></label>
+            <label><input type="checkbox" data-k="c6"><span><b>6. Cálculo de kcat:</b> Pasar de mg/mL a mM usando 110 kDa (trímero) vs 37,5 kDa (subunidad) y corregir por 80 % de pureza.</span></label>
+            <label><input type="checkbox" data-k="c7"><span><b>7. Inhibición y titulación:</b> Calcular Ki competitivo y no competitivo, y hallar la concentración activa del stock de tripsina con BPTI.</span></label>
+            <label><input type="checkbox" data-k="c8"><span><b>8. Actividad vs Estabilidad:</b> Diferenciar un ensayo directo de 2 min de una preincubación de 2 h seguida de medida en condición estándar.</span></label>
+          </div>
+        </div>
+
+        <div>
+          <div class="box form">
+            <span class="lab">Formulario Express de Enzimología</span>
+            <p><b>1. Actividad enzimática (UI/mL):</b></p>
+            <div class="eq">UI/mL = <span class="frac"><span>ΔAbs/min</span><span>ε · l</span></span> × <span class="frac"><span>V<sub>total</sub></span><span>V<sub>enzima</sub></span></span></div>
+            <p class="meta">Con ABTS a 420 nm (ABTS•⁺): ε = 36 000 M⁻¹cm⁻¹ = 36 mM⁻¹cm⁻¹ = 0,036 µM⁻¹cm⁻¹.</p>
+            <hr style="border:0;border-top:1px dashed var(--line);margin:12px 0">
+            <p><b>2. Purificación:</b></p>
+            <ul>
+              <li><b>Act. específica (UI/mg)</b> = Actividad total (UI) / Masa total (mg)</li>
+              <li><b>Rendimiento (%)</b> = (Act. total fracción / Act. total clarificado) × 100</li>
+              <li><b>Factor purificación</b> = Act. esp. fracción / Act. esp. clarificado</li>
+            </ul>
+            <hr style="border:0;border-top:1px dashed var(--line);margin:12px 0">
+            <p><b>3. Cinética e Inhibición:</b></p>
+            <ul>
+              <li><b>Michaelis-Menten:</b> v₀ = (Vmáx · [S]) / (Km + [S])</li>
+              <li><b>kcat (min⁻¹ o s⁻¹):</b> Vmáx (mM/min) / [E]<sub>total</sub> (mM)</li>
+              <li><b>Inhibición competitiva:</b> Km,ap = Km · (1 + [I] / Ki)</li>
+              <li><b>Inhibición no competitiva pura:</b> Vmáx,ap = Vmáx / (1 + [I] / Ki)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PESTAÑA 1: PURIFICACIÓN Y GEL (TEAL)
+     ======================================================================== -->
+<div id="view-purificacion" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 1 · Purificación y Electroforesis</span>
+        <h1>Cómo aislar la lacasa scSLAC y demostrar que quedó pura</h1>
+        <p class="lead">Vemos paso a paso las dos cromatografías del práctico (IMAC con Ni²⁺ y exclusión molecular G-25), cómo llenar la tabla de purificación sin caer en trampas y cómo leer el gel SDS-PAGE.</p>
+      </div>
+      <figure class="pic" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Cromatograma de exclusión molecular PD MidiTrap G-25: Pico A en V0 = 2,8 mL (scSLAC) y Pico B en Vt = 7,2 mL (imidazol)">
+          <line x1="60" y1="245" x2="495" y2="245" stroke="currentColor" stroke-width="2"/>
+          <line x1="60" y1="245" x2="60" y2="25" stroke="currentColor" stroke-width="2"/>
+          <line x1="165" y1="25" x2="165" y2="245" stroke="var(--tea)" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="380" y1="45" x2="380" y2="245" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 5"/>
+          <!-- Pico A (scSLAC) -->
+          <path d="M 85 245 C 125 245, 140 60, 172 60 C 204 60, 218 245, 255 245" fill="none" stroke="var(--tea)" stroke-width="4.5" stroke-linecap="round"/>
+          <!-- Pico B (Imidazol) -->
+          <path d="M 290 245 C 330 245, 345 105, 378 105 C 412 105, 428 245, 470 245" fill="none" stroke="var(--esp)" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="115" y="42" font-size="15" font-weight="700" fill="var(--tea)">V₀ = 2,8 mL</text>
+          <text x="142" y="92" font-size="15" font-weight="700">Pico A: scSLAC</text>
+          <text x="142" y="112" font-size="13" fill="var(--soft)">(37,5 kDa sub. / 110 kDa trímero)</text>
+          <text x="342" y="62" font-size="15" font-weight="700" fill="var(--soft)">Vt = 7,2 mL</text>
+          <text x="336" y="92" font-size="15" font-weight="700">Pico B: Imidazol</text>
+          <text x="345" y="132" font-size="13" fill="var(--soft)">(68 Da &lt; 5 kDa)</text>
+          <text x="210" y="282" font-size="15">Volumen de elución (mL)</text>
+          <text x="22" y="160" font-size="15" transform="rotate(-90 22 160)">Señal relativa</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones de Purificación">
+    <a href="#pur-imac" onclick="jumpSec(event, 'pur-imac')">1 Cromatografía IMAC</a>
+    <a href="#pur-sec" onclick="jumpSec(event, 'pur-sec')">2 Exclusión molecular (SEC)</a>
+    <a href="#pur-tabla" onclick="jumpSec(event, 'pur-tabla')">3 Tabla de purificación</a>
+    <a href="#pur-sds" onclick="jumpSec(event, 'pur-sds')">4 Gel SDS-PAGE</a>
+    <a href="#pur-ej" onclick="jumpSec(event, 'pur-ej')">5 Ejercicios resueltos</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="pur-imac">
+      <h2><span class="num">1</span>Cromatografía de afinidad por metales (IMAC con Ni²⁺)</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>La enzima recombinante <b>scSLAC-His</b> tiene una cola de histidinas (<em>His-tag</em>) agregada por ingeniería genética. Eso permite pescarla selectivamente de un extracto lleno de proteínas celulares.</p>
+          <div class="box facil"><span class="lab">¿Cómo se pega a la columna?</span>Los grupos <b>imidazol</b> de las cadenas laterales de las histidinas del <em>His-tag</em> forman <b>enlaces de coordinación</b> con los iones <b>Ni²⁺</b> inmovilizados en la matriz (IDA-Ni²⁺). No es un enlace covalente irreversible: se puede soltar cuando queramos compitiendo con imidazol libre.</div>
+          <ol class="steps">
+            <li><b>Clarificado (muestra inicial):</b> Es el extracto soluble libre de restos celulares que se carga en la columna. Contiene scSLAC-His más todas las proteínas contaminantes del hospedador.</li>
+            <li><b>Percolado (flow-through):</b> Es todo lo que pasa de largo mientras cargás la muestra. Como las proteínas sin <em>His-tag</em> no tienen afinidad por el Ni²⁺, salen acá.</li>
+            <li><b>Lavado (25 mM de imidazol):</b> Se pasa un buffer con <em>baja</em> concentración de imidazol. Sirve para desprender proteínas contaminantes unidas débilmente (por interacciones inespecíficas o histidinas aisladas en su superficie) <b>sin soltar la scSLAC-His</b>, que tiene varias histidinas juntas y se agarra mucho más fuerte.</li>
+            <li><b>Eluido IMAC (500 mM de imidazol):</b> Se agrega imidazol concentrado. Por acción de masas, el imidazol libre compite por los sitios de coordinación del Ni²⁺ y desplaza a la scSLAC-His, que sale concentrada y purificada.</li>
+          </ol>
+          <div class="box ojo"><span class="lab">¡Ojo! ¿Qué pasa si detectás actividad en el percolado?</span>Significa que <b>parte de la enzima no quedó retenida en la columna</b>. Las dos causas experimentales más típicas son:
+            <ul>
+              <li><b>Saturación de la matriz:</b> se cargó más scSLAC-His que la capacidad de unión de los sitios Ni²⁺ disponibles.</li>
+              <li><b>Condiciones de unión desfavorables:</b> flujo demasiado rápido (poco tiempo de contacto), pH demasiado ácido (protona las histidinas e impide la coordinación), presencia de quelantes (EDTA) o <em>His-tag</em> oculto/clivado.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <figure>
+            <svg viewBox="0 0 500 370" role="img" aria-label="Esquema de las 4 fracciones de la purificación por IMAC">
+              <rect x="45" y="40" width="90" height="240" rx="14" fill="var(--tea-bg)" stroke="var(--tea)" stroke-width="3"/>
+              <circle cx="72" cy="85" r="10" fill="var(--tea)"/><text x="64" y="89" font-size="11" fill="#fff" font-weight="700">Ni</text>
+              <circle cx="108" cy="125" r="10" fill="var(--tea)"/><text x="100" y="129" font-size="11" fill="#fff" font-weight="700">Ni</text>
+              <circle cx="72" cy="175" r="10" fill="var(--tea)"/><text x="64" y="179" font-size="11" fill="#fff" font-weight="700">Ni</text>
+              <circle cx="108" cy="225" r="10" fill="var(--tea)"/><text x="100" y="229" font-size="11" fill="#fff" font-weight="700">Ni</text>
+              <text x="48" y="25" font-size="15" font-weight="700">Matriz IDA-Ni²⁺</text>
+
+              <rect x="170" y="30" width="310" height="66" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+              <text x="184" y="54" font-size="15" font-weight="700">1. Clarificado (Carga)</text>
+              <text x="184" y="76" font-size="14" fill="var(--soft)">scSLAC-His se coordina al Ni²⁺. El resto baja.</text>
+
+              <rect x="170" y="110" width="310" height="66" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+              <text x="184" y="134" font-size="15" font-weight="700">2. Percolado</text>
+              <text x="184" y="156" font-size="14" fill="var(--soft)">Proteínas no retenidas (+ exceso de enzima si satura).</text>
+
+              <rect x="170" y="190" width="310" height="66" rx="12" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+              <text x="184" y="214" font-size="15" font-weight="700">3. Lavado (25 mM imidazol)</text>
+              <text x="184" y="236" font-size="14" fill="var(--soft)">Saca uniones débiles sin desprender el His-tag.</text>
+
+              <rect x="170" y="270" width="310" height="74" rx="12" fill="var(--tea-bg)" stroke="var(--tea)" stroke-width="2.5"/>
+              <text x="184" y="294" font-size="15" font-weight="700">4. Eluido IMAC (500 mM imidazol)</text>
+              <text x="184" y="316" font-size="14">Imidazol compite y libera scSLAC-His concentrada.</text>
+            </svg>
+            <figcaption>Por qué no se usa 500 mM en el lavado: eluiría toda la scSLAC junto con los contaminantes débiles en un volumen grande y sin purificar.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pur-sec">
+      <h2><span class="num">2</span>Cromatografía de exclusión molecular (SEC / Gel filtración)</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>El eluido de IMAC tiene la enzima pura, pero nadando en <b>500 mM de imidazol</b>, que puede interferir con ensayos posteriores (por ejemplo, con el reactivo BCA o la actividad). Para sacarlo se usa una columna de desalado <b>PD MidiTrap™ G-25</b>.</p>
+          <ul>
+            <li><b>Principio de separación:</b> separa por <b>tamaño hidrodinámico (masa molecular)</b>. El rango de exclusión de G-25 es <b>&lt; 5 kDa</b>.</li>
+            <li><b>Pico A (scSLAC, ~37,5 kDa por subunidad / 110 kDa trímero):</b> como supera ampliamente el límite de exclusión de 5 kDa, <em>no puede entrar en los poros</em> de la matriz. Viaja solo por el espacio intersticial entre esferas y eluye primero, cerca del <b>volumen muerto o de exclusión (V₀ = 2,8 mL)</b>.</li>
+            <li><b>Pico B (Imidazol, 68 Da):</b> al ser muchísimo menor a 5 kDa, penetra libremente en todos los poros de la resina, recorre un camino mucho más largo y eluye al final, cerca del <b>volumen total de columna (Vt = 7,2 mL)</b>.</li>
+          </ul>
+          <div class="box mem"><span class="lab">¿Qué fracciones recolectar?</span>Para recuperar scSLAC libre de imidazol debés recolectar las fracciones centrales del <b>Pico A (alrededor de 2,5 a 3,5 mL)</b> y descartar todo lo que eluye después de ~4,5 mL (donde empieza a salir el Pico B con imidazol).</div>
+        </div>
+        <div class="txt">
+          <div class="box facil"><span class="lab">¿Por qué se usan IMAC y SEC en secuencia?</span>Porque cumplen funciones complementarias:
+            <ol>
+              <li><b>IMAC</b> aporta la <em>alta selectividad</em>: captura específicamente la proteína con <em>His-tag</em> desde un extracto complejo y la concentra.</li>
+              <li><b>SEC (G-25)</b> realiza el <em>intercambio de buffer / desalado</em>: elimina el exceso de imidazol (500 mM) necesario para eluir la IMAC, dejando la enzima lista para cuantificar y ensayar.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pur-tabla">
+      <h2><span class="num">3</span>Tabla de purificación y Balance de Masa</h2>
+      <div class="txt">
+        <p>Para evaluar si una purificación sirvió, no alcanza con mirar mg/mL o UI/mL por separado (porque las fracciones tienen volúmenes distintos). Hay que calcular los valores <b>totales</b> y la <b>actividad específica</b>:</p>
+        <div class="box form"><span class="lab">Las 5 columnas que siempre te piden calcular</span>
+          <ul>
+            <li><b>Masa total (mg)</b> = Concentración de proteína (mg/mL) × Volumen (mL)</li>
+            <li><b>Actividad total (UI)</b> = Actividad volumétrica (UI/mL) × Volumen (mL)</li>
+            <li><b>Actividad específica (UI/mg)</b> = Actividad total (UI) / Masa total (mg) → <em>Mide pureza funcional</em></li>
+            <li><b>Rendimiento (%)</b> = (Actividad total fracción / Actividad total clarificado) × 100</li>
+            <li><b>Factor de purificación</b> = Actividad específica fracción / Actividad específica clarificado</li>
+          </ul>
+        </div>
+        <div class="box ojo"><span class="lab">Trampa clásica de parcial en el balance de masa</span><b>Nunca sumes el eluido de IMAC y el eluido de SEC como si fueran fracciones independientes.</b> El eluido de SEC (gel filtración) se obtiene a partir del procesamiento del eluido de IMAC; sumarlos duplicaría la masa y la actividad de la enzima recuperada.</div>
+      </div>
+    </section>
+
+    <section class="sec" id="pur-sds">
+      <h2><span class="num">4</span>Electroforesis SDS-PAGE e integración con la tabla</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>Antes de sembrar el gel, las muestras se mezclan con <b>buffer de carga con SDS y agente reductor</b> (β-mercaptoetanol o DTT) y se calientan. Esto rompe los puentes disulfuro, desnaturaliza las proteínas y las recubre con carga negativa proporcional a su masa, separándolas exclusivamente por <b>tamaño de subunidad</b> (la scSLAC nativa es un trímero de 110 kDa, pero en SDS-PAGE migra como monómero de <b>~35–37,5 kDa</b>).</p>
+          <ul>
+            <li><b>Enriquecimiento:</b> del carril 2 (clarificado) a los carriles 5 y 6 (eluidos) desaparecen la mayoría de las bandas contaminantes y se intensifica fuertemente la banda de ~35 kDa.</li>
+            <li><b>Limitación del SDS-PAGE:</b> ver una banda intensa a 35 kDa y tener alta actividad específica <em>no demuestra al 100 % que sea pura</em>, porque pueden existir proteínas contaminantes de igual masa molecular que comigren en la misma banda (y además el gel desnaturalizante no distingue enzima activa de inactiva).</li>
+            <li><b>Volúmenes iguales vs. masas iguales:</b> al sembrar volúmenes iguales, la intensidad de cada banda refleja la <em>concentración</em> en cada fracción (por eso en el lavado se ven bandas muy tenues, ya que está muy diluido, aunque haya perdido proteína).</li>
+          </ul>
+        </div>
+        <figure>
+          <svg viewBox="0 0 520 320" role="img" aria-label="Gel SDS-PAGE esquemático con 6 carriles">
+            <rect x="65" y="20" width="435" height="255" rx="12" fill="#232c38" stroke="var(--line)" stroke-width="2"/>
+            <text x="12" y="24" font-size="13" font-weight="700">kDa</text>
+            <text x="24" y="54" font-size="13">100</text>
+            <text x="28" y="88" font-size="13">70</text>
+            <text x="28" y="124" font-size="13">50</text>
+            <text x="28" y="162" font-size="13" font-weight="700" fill="var(--tea)">35</text>
+            <text x="28" y="198" font-size="13">25</text>
+            <text x="28" y="234" font-size="13">15</text>
+            <!-- Carril 1: Marcador -->
+            <g fill="#e2e8f0">
+              <rect x="85" y="45" width="32" height="6" rx="2"/><rect x="85" y="79" width="32" height="6" rx="2"/>
+              <rect x="85" y="115" width="32" height="6" rx="2"/><rect x="85" y="153" width="32" height="6" rx="2"/>
+              <rect x="85" y="189" width="32" height="6" rx="2"/><rect x="85" y="225" width="32" height="6" rx="2"/>
+            </g>
+            <!-- Carril 2: Clarificado -->
+            <g fill="#cbd5e1">
+              <rect x="155" y="62" width="32" height="6" rx="2"/><rect x="155" y="92" width="32" height="6" rx="2"/>
+              <rect x="155" y="116" width="32" height="6" rx="2"/><rect x="155" y="136" width="32" height="6" rx="2"/>
+              <rect x="155" y="153" width="32" height="7" rx="2"/><rect x="155" y="176" width="32" height="6" rx="2"/>
+              <rect x="155" y="198" width="32" height="6" rx="2"/><rect x="155" y="224" width="32" height="6" rx="2"/>
+            </g>
+            <!-- Carril 3: Percolado -->
+            <g fill="#94a3b8">
+              <rect x="225" y="62" width="32" height="6" rx="2"/><rect x="225" y="92" width="32" height="6" rx="2"/>
+              <rect x="225" y="116" width="32" height="6" rx="2"/><rect x="225" y="153" width="32" height="5" rx="2"/>
+              <rect x="225" y="185" width="32" height="6" rx="2"/><rect x="225" y="222" width="32" height="6" rx="2"/>
+            </g>
+            <!-- Carril 4: Lavado -->
+            <g fill="#64748b">
+              <rect x="295" y="116" width="32" height="5" rx="2"/><rect x="295" y="153" width="32" height="4" rx="2"/>
+              <rect x="295" y="190" width="32" height="5" rx="2"/>
+            </g>
+            <!-- Carril 5: Eluido IMAC -->
+            <rect x="365" y="116" width="32" height="4" rx="2" fill="#64748b"/>
+            <rect x="365" y="151" width="32" height="10" rx="3" fill="#5eead4"/>
+            <rect x="365" y="190" width="32" height="4" rx="2" fill="#64748b"/>
+            <!-- Carril 6: Eluido SEC -->
+            <rect x="435" y="116" width="32" height="4" rx="2" fill="#64748b"/>
+            <rect x="435" y="151" width="32" height="10" rx="3" fill="#5eead4"/>
+            <rect x="435" y="190" width="32" height="4" rx="2" fill="#64748b"/>
+
+            <text x="80" y="294" font-size="12" font-weight="700">1. MPM</text>
+            <text x="148" y="294" font-size="12" font-weight="700">2. Clarif.</text>
+            <text x="218" y="294" font-size="12" font-weight="700">3. Percol.</text>
+            <text x="288" y="294" font-size="12" font-weight="700">4. Lavado</text>
+            <text x="358" y="294" font-size="12" font-weight="700">5. IMAC</text>
+            <text x="430" y="294" font-size="12" font-weight="700">6. SEC</text>
+          </svg>
+          <figcaption>La banda intensa a ~35 kDa en los carriles 5 y 6 corresponde a la subunidad de scSLAC. Las bandas tenues en percolado y lavado explican la pequeña actividad perdida en esas fracciones.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" id="pur-ej">
+      <h2><span class="num">5</span>Ejercicios del repartido resueltos paso a paso</h2>
+      <div class="check">
+        <h4>Probá resolverlos antes de desplegar la respuesta</h4>
+
+        <details>
+          <summary><span class="badge">Múltiple opción</span>Respuestas rápidas de Purificación y SDS-PAGE (Parte A)</summary>
+          <div class="ans">
+            <ul>
+              <li><b>1. Retención en IMAC con Ni²⁺:</b> Opción <b>b</b> — Enlaces de coordinación entre los grupos imidazol de las histidinas del <em>His-tag</em> y el Ni²⁺ inmovilizado en la matriz.</li>
+              <li><b>2. Función del imidazol:</b> Opción <b>b</b> — Competir con las histidinas del <em>His-tag</em> por los sitios de coordinación del Ni²⁺ y favorecer la liberación de la proteína.</li>
+              <li><b>3. Comportamiento en PD MidiTrap™ G-25 (&lt; 5 kDa):</b> Opción <b>c</b> — La scSLAC queda excluida de los poros y eluye primero (cerca de V₀), mientras que el imidazol (68 Da) ingresa en los poros y eluye más tarde (cerca de Vt).</li>
+              <li><b>4. Parámetro de enriquecimiento:</b> Opción <b>b</b> — Actividad específica (UI/mg).</li>
+              <li><b>5. Actividad total (10 UI/mL en 5 mL):</b> Opción <b>c</b> — 10 UI/mL × 5 mL = <b>50 UI</b>.</li>
+              <li><b>6. Actividad en el percolado de IMAC:</b> Opción <b>a</b> — Parte de la enzima no quedó retenida en la columna.</li>
+              <li><b>7. Migración en SDS-PAGE:</b> Opción <b>b</b> — Migran más lejos las proteínas de <em>menor masa molecular</em> (el gel actúa como tamiz molecular).</li>
+              <li><b>8. Conclusión sobre la banda de scSLAC en el eluido:</b> Opción <b>c</b> — La banda es compatible con scSLAC, pero su identidad y pureza absoluta requieren evidencia adicional.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary><span class="badge">Ejercicio práctico</span>Tabla completa de purificación de scSLAC (Clarificado, Percolado, Lavado, Eluido GF)</summary>
+          <div class="ans">
+            <p><b>Datos de partida:</b> Clarificado (10 mL; 8,0 mg/mL; 12 UI/mL), Percolado (10 mL; 5,5 mg/mL; 1,0 UI/mL), Lavado (20 mL; 0,30 mg/mL; 0,10 UI/mL), Eluido GF (4 mL; 0,65 mg/mL; 18 UI/mL).</p>
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Fracción</th><th class="n">Masa total (mg)</th><th class="n">Actividad total (UI)</th><th class="n">Act. específica (UI/mg)</th><th class="n">Rendimiento (%)</th><th class="n">Factor purif.</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Clarificado</b></td><td class="n">80,0</td><td class="n">120,0</td><td class="n">1,50</td><td class="n">100,0 %</td><td class="n">1,00x</td></tr>
+                  <tr><td><b>Percolado</b></td><td class="n">55,0</td><td class="n">10,0</td><td class="n">0,18</td><td class="n">8,3 %</td><td class="n">0,12x</td></tr>
+                  <tr><td><b>Lavado</b></td><td class="n">6,0</td><td class="n">2,0</td><td class="n">0,33</td><td class="n">1,7 %</td><td class="n">0,22x</td></tr>
+                  <tr><td><b>Eluido GF</b></td><td class="n">2,6</td><td class="n">72,0</td><td class="n"><b>27,69</b></td><td class="n"><b>60,0 %</b></td><td class="n"><b>18,46x</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p><b>Cálculos clave:</b></p>
+            <ul>
+              <li><b>Clarificado:</b> Masa = 10 × 8,0 = 80,0 mg | Act. total = 10 × 12 = 120,0 UI | Act. esp. = 120 / 80 = 1,50 UI/mg.</li>
+              <li><b>Eluido GF:</b> Masa = 4 × 0,65 = 2,6 mg | Act. total = 4 × 18 = 72,0 UI | Act. esp. = 72 / 2,6 = 27,69 UI/mg | Rendimiento = (72 / 120) × 100 = 60,0 % | Factor de purificación = 27,69 / 1,50 = 18,46 veces.</li>
+              <li><b>Pérdida de actividad en IMAC:</b> Se pierde actividad en el <b>percolado</b> (10,0 UI; 8,3 % de la inicial) y en el <b>lavado</b> (2,0 UI; 1,7 % de la inicial), lo que concuerda con las bandas tenues de ~35 kDa visibles en los carriles 3 y 4 del gel SDS-PAGE.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('inicio')">← Inicio</button>
+        <button type="button" class="btn" onclick="switchTab('bca')">Siguiente: Cuantificación BCA →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PESTAÑA 2: CUANTIFICACIÓN BCA (VIOLET)
+     ======================================================================== -->
+<div id="view-bca" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 2 · Cuantificación de Proteínas</span>
+        <h1>Método BCA: curva de BSA, outliers y diluciones válidas</h1>
+        <p class="lead">Cómo pasar de lecturas a 562 nm en placa de 96 pocillos a la concentración real de tus fracciones de purificación sin caer en puntos fuera de rango.</p>
+      </div>
+      <figure class="pic" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Curva estándar de BSA por método BCA mostrando un punto outlier en 0,6 mg/mL">
+          <line x1="65" y1="245" x2="490" y2="245" stroke="currentColor" stroke-width="2"/>
+          <line x1="65" y1="245" x2="65" y2="25" stroke="currentColor" stroke-width="2"/>
+          <!-- Recta limpia -->
+          <line x1="65" y1="236" x2="465" y2="48" stroke="var(--esp)" stroke-width="3.5"/>
+          <!-- Puntos validos -->
+          <circle cx="145" cy="199" r="6" fill="var(--esp)"/>
+          <circle cx="225" cy="162" r="6" fill="var(--esp)"/>
+          <circle cx="305" cy="124" r="6" fill="var(--esp)"/>
+          <circle cx="385" cy="87" r="6" fill="var(--esp)"/>
+          <circle cx="465" cy="52" r="6" fill="var(--esp)"/>
+          <!-- Outlier -->
+          <circle cx="305" cy="92" r="8" fill="none" stroke="var(--red)" stroke-width="3"/>
+          <circle cx="305" cy="92" r="4" fill="var(--red)"/>
+          <text x="318" y="88" font-size="14" font-weight="700" fill="var(--red)">Outlier (0,6 mg/mL R2)</text>
+          <text x="200" y="282" font-size="15">Concentración BSA (mg/mL)</text>
+          <text x="22" y="175" font-size="15" transform="rotate(-90 22 175)">Absorbancia neta (562 nm)</text>
+          <text x="80" y="46" font-size="14" font-weight="700" fill="var(--esp)">y = 1,0260x + 0,0494 (R² = 0,9995)</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones de BCA">
+    <a href="#bca-fund" onclick="jumpSec(event, 'bca-fund')">1 Fundamento y equivalentes BSA</a>
+    <a href="#bca-curva" onclick="jumpSec(event, 'bca-curva')">2 Curva BSA y outliers</a>
+    <a href="#bca-dil" onclick="jumpSec(event, 'bca-dil')">3 Regla del 15 % y límites</a>
+    <a href="#bca-ej" onclick="jumpSec(event, 'bca-ej')">4 Ejercicios resueltos</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="bca-fund">
+      <h2><span class="num">1</span>Fundamento químico y «equivalentes de BSA»</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>El ensayo <b>BCA (ácido bicinconínico)</b> cuantifica <b>proteína total</b> en dos pasos acoplados en medio alcalino:</p>
+          <ol class="steps">
+            <li><b>Reacción de Biuret:</b> en medio alcalino, los enlaces peptídicos y las cadenas laterales de <b>cisteína (Cys), tirosina (Tyr) y triptófano (Trp)</b> reducen los iones cúpricos <b>Cu²⁺ a Cu¹⁺</b> de manera proporcional a la concentración de proteína.</li>
+            <li><b>Quelación con BCA:</b> dos moléculas de ácido bicinconínico quelan cada ion <b>Cu¹⁺</b> formando un complejo hidrosoluble de color violeta intenso que absorbe a <b>562 nm</b>.</li>
+          </ol>
+          <div class="box facil"><span class="lab">¿Por qué se expresa en «equivalentes de BSA»?</span>Porque la recta de calibración se construye con albúmina sérica bovina (BSA), pero lo que medimos son las proteínas de scSLAC. Si nuestra proteína tuviera una proporción de <b>Cys, Tyr y Trp</b> mucho mayor que la BSA, reduciría más Cu²⁺ por miligramo y <b>sobreestimaría</b> la concentración real (y viceversa: si tuviera menos residuos reductores, la <b>subestimaría</b>).</div>
+        </div>
+        <div class="txt">
+          <div class="box ojo"><span class="lab">3 reglas clave del protocolo BCA (25 µL + 200 µL, 30 min a 37 °C)</span>
+            <ul>
+              <li><b>Mismo buffer en curva, blanco y muestras:</b> preparar los estándares en el mismo buffer (ej. fosfato de sodio 25 mM pH 7) asegura que la señal de fondo sea idéntica y se cancele al restar el blanco.</li>
+              <li><b>Graficar todos los puntos por separado antes de promediar:</b> si promediás dos réplicas antes de mirar el gráfico, un error grosero en un pocillo queda oculto y arrastra la regresión.</li>
+              <li><b>BCA mide proteína total, no solo enzima activa:</b> si por SDS-PAGE sabés que scSLAC representa el 80 % de la proteína de la fracción, la concentración real de scSLAC es <code>0,80 × [Proteína BCA]</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="bca-curva">
+      <h2><span class="num">2</span>Curva de BSA, detección de outliers y rango lineal</h2>
+      <div class="txt">
+        <p>En el Ejercicio 1 del repartido, el blanco (0 mg/mL) dio 0,112 y 0,106, cuyo promedio es <b>0,109</b>. Al restar 0,109 a cada lectura se obtiene la <b>absorbancia neta</b>:</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>BSA (mg/mL)</th><th class="n">A₅₆₂ R1</th><th class="n">A₅₆₂ R2</th><th class="n">A<sub>neta</sub> R1</th><th class="n">A<sub>neta</sub> R2</th><th class="n">Promedio ± SD (limpio)</th></tr></thead>
+            <tbody>
+              <tr><td><b>0 (blanco)</b></td><td class="n">0,112</td><td class="n">0,106</td><td class="n">0,003</td><td class="n">-0,003</td><td class="n">0,000</td></tr>
+              <tr><td><b>0,2</b></td><td class="n">0,367</td><td class="n">0,359</td><td class="n">0,258</td><td class="n">0,250</td><td class="n">0,254 ± 0,006</td></tr>
+              <tr><td><b>0,4</b></td><td class="n">0,571</td><td class="n">0,561</td><td class="n">0,462</td><td class="n">0,452</td><td class="n">0,457 ± 0,007</td></tr>
+              <tr><td><b>0,6</b></td><td class="n">0,780</td><td class="n" style="color:var(--red);font-weight:700">0,952 (descartar)</td><td class="n">0,671</td><td class="n" style="color:var(--red);font-weight:700">0,843 (outlier)</td><td class="n">0,671 (n = 1)</td></tr>
+              <tr><td><b>0,8</b></td><td class="n">0,978</td><td class="n">0,990</td><td class="n">0,869</td><td class="n">0,881</td><td class="n">0,875 ± 0,008</td></tr>
+              <tr><td><b>1,0</b></td><td class="n">1,189</td><td class="n">1,171</td><td class="n">1,080</td><td class="n">1,062</td><td class="n">1,071 ± 0,013</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><b>¿Por qué se descarta R2 de 0,6 mg/mL (A<sub>neta</sub> = 0,843)?</b> Porque se aparta claramente de la tendencia lineal y de su réplica hermana (0,671). Como ambas réplicas se sembraron <em>desde el mismo tubo</em>, el error ocurrió en ese pocillo puntual (por ejemplo, doble pipeteo de estándar, burbuja/suciedad en el pocillo o evaporación).</li>
+          <li><b>Efecto en la regresión:</b> con todos los puntos (n=10) la recta es <code>y = 1,0260x + 0,0672</code> (R² = 0,9667). Al sacar el outlier (n=9) pasa a <code>y = 1,0260x + 0,0494</code> (<b>R² = 0,9995</b>). Como el punto está justo en el centro de la curva (0,6 mg/mL), <b>la pendiente prácticamente no cambia</b>, pero <b>la ordenada en el origen baja</b> apreciablemente.</li>
+          <li><b>Rango lineal en absorbancia neta:</b> va desde <b>0,254</b> (estándar de 0,2 mg/mL) hasta <b>1,071</b> (estándar de 1,0 mg/mL).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="bca-dil">
+      <h2><span class="num">3</span>Cómo elegir diluciones válidas y qué hacer fuera de rango</h2>
+      <div class="cols">
+        <div class="txt">
+          <ol class="steps">
+            <li><b>Filtrar por rango lineal (0,254 ≤ A<sub>neta</sub> ≤ 1,071):</b> solo se pueden interpolar las diluciones cuya absorbancia neta caiga dentro del rango de los estándares.</li>
+            <li><b>¿Por qué no sirve A<sub>neta</sub> = 2,196 (clarificado sin diluir)?</b> Porque supera el límite lineal (1,071): a concentraciones tan altas se agota el reactivo de cobre/BCA y se pierde la linealidad de Lambert-Beer (la curva se aplana). Si metieras 2,196 en la recta daría 2,09 mg/mL, que es <b>menor</b> que la concentración real (~4,26 mg/mL).</li>
+            <li><b>Regla del 15 % entre diluciones:</b> si dos diluciones válidas de la misma muestra dan concentraciones corregidas que difieren en <b>menos del 15 %</b>, se promedian. Si difieren en más del 15 %, se elige la que cae más cerca del centro de la curva lineal (y se repite en el laboratorio).</li>
+            <li><b>Por debajo del límite inferior (&lt; 0,254):</b> si una muestra sin diluir da menos que el estándar más bajo (0,2 mg/mL), <b>no se extrapola ni se informa 0</b>; se informa <b>«&lt; 0,2 mg/mL»</b>.</li>
+          </ol>
+        </div>
+        <div class="txt">
+          <div class="box ej"><span class="lab">Ejemplo resuelto: las 4 fracciones del Ejercicio 2</span>
+            <p>Usando <code>[Prot]<sub>tubo</sub> = (A<sub>neta</sub> - 0,0494) / 1,0260</code> y multiplicando por el factor de dilución:</p>
+            <ul>
+              <li><b>Clarificado:</b> Sin diluir (A<sub>neta</sub>=2,196) y 1/2 (1,629) están saturadas. Valen <b>1/5</b> (A<sub>neta</sub>=0,956 → 4,42 mg/mL) y <b>1/10</b> (A<sub>neta</sub>=0,470 → 4,10 mg/mL). Difieren en <b>7,5 % (&lt; 15 %)</b> → se promedian: <b>4,26 mg/mL</b>.</li>
+              <li><b>Percolado:</b> Sin diluir (1,933) y 1/2 (1,326) están fuera de rango. Valen <b>1/5</b> (A<sub>neta</sub>=0,665 → 3,00 mg/mL) y <b>1/10</b> (A<sub>neta</sub>=0,415 → 3,56 mg/mL). Difieren en <b>17,2 % (&gt; 15 %)</b> → <em>no se promedian</em>. Se informa <b>3,00 mg/mL</b> (dilución 1/5, justo en el medio de la curva) y en el lab se repiten diluciones intermedias (1/4 y 1/6).</li>
+              <li><b>Lavado (sin diluir):</b> A<sub>neta</sub> = 0,155 &lt; 0,254 → fuera de rango inferior → se informa <b>«&lt; 0,2 mg/mL»</b>.</li>
+              <li><b>Eluido GF (sin diluir):</b> A<sub>neta</sub> = 0,404 (válida) → <b>0,35 mg/mL</b>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="bca-ej">
+      <h2><span class="num">4</span>Tabla final y factor de purificación (Ejercicio 2d y 2e)</h2>
+      <div class="check">
+        <h4>Desplegá para verificar la tabla completa del Ejercicio 2</h4>
+        <details>
+          <summary><span class="badge">Tabla resuelta</span>Completar masa total, actividad específica y factor de purificación</summary>
+          <div class="ans">
+            <div class="scroll">
+              <table>
+                <thead><tr><th>Fracción</th><th class="n">Vol (mL)</th><th class="n">Act (UI/mL)</th><th class="n">Prot (mg/mL)</th><th class="n">Masa total (mg)</th><th class="n">Act. específica (UI/mg)</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Clarificado</b></td><td class="n">5,0</td><td class="n">2,40</td><td class="n">4,26</td><td class="n">21,3</td><td class="n">0,563</td></tr>
+                  <tr><td><b>Percolado</b></td><td class="n">5,0</td><td class="n">0,30</td><td class="n">3,00</td><td class="n">15,0</td><td class="n">0,100</td></tr>
+                  <tr><td><b>Lavado</b></td><td class="n">10,0</td><td class="n">0,050</td><td class="n">&lt; 0,2</td><td class="n">&lt; 2,0</td><td class="n"><b>&gt; 0,25</b></td></tr>
+                  <tr><td><b>Eluido GF</b></td><td class="n">1,5</td><td class="n">4,00</td><td class="n">0,35</td><td class="n">0,52</td><td class="n"><b>11,57</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul>
+              <li><b>Factor de purificación del Eluido GF:</b> 11,57 UI/mg ÷ 0,563 UI/mg = <b>20,5 veces</b>.</li>
+              <li><b>¿Se puede calcular la actividad específica del lavado?</b> No como valor exacto, porque su concentración de proteína es menor al límite de cuantificación (&lt; 0,2 mg/mL). Como el denominador es menor que 0,2 mg/mL, el cociente <code>0,050 / 0,20 = 0,25 UI/mg</code> es una cota inferior, por lo que se informa como <b>«&gt; 0,25 UI/mg»</b>.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('purificacion')">← Purificación y Gel</button>
+        <button type="button" class="btn" onclick="switchTab('cinetica')">Siguiente: Actividad y Cinética →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PESTAÑA 3: ACTIVIDAD Y CINÉTICA (CORAL)
+     ======================================================================== -->
+<div id="view-cinetica" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 3 · Actividad y Cinética Enzimática</span>
+        <h1>Ensayo con ABTS, Michaelis-Menten, linealizaciones y kcat</h1>
+        <p class="lead">Cómo medir la velocidad inicial v₀ sin errores, cómo convertir ΔAbs/min en UI/mL, por qué Lineweaver-Burk distorsiona los datos y cómo calcular kcat corrigiendo por pureza.</p>
+      </div>
+      <figure class="pic" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Curva de Michaelis-Menten de scSLAC con ABTS: Vmáx = 4,20e-3 mM/min y Km = 2,58 mM">
+          <line x1="60" y1="245" x2="495" y2="245" stroke="currentColor" stroke-width="2"/>
+          <line x1="60" y1="245" x2="60" y2="25" stroke="currentColor" stroke-width="2"/>
+          <line x1="60" y1="52" x2="495" y2="52" stroke="var(--enz)" stroke-width="2" stroke-dasharray="7 5"/>
+          <line x1="60" y1="148" x2="112" y2="148" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>
+          <line x1="112" y1="148" x2="112" y2="245" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 5"/>
+          <path d="M 60 245 Q 85 130, 145 96 T 485 64" fill="none" stroke="var(--enz)" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="112" cy="148" r="5.5" fill="var(--enz)"/>
+          <text x="335" y="42" font-size="14" font-weight="700" fill="var(--enz)">Vmáx = 4,20 × 10⁻³ mM/min</text>
+          <text x="66" y="139" font-size="14">Vmáx / 2</text>
+          <text x="102" y="268" font-size="14" font-weight="700">Km = 2,58 mM</text>
+          <text x="270" y="288" font-size="15">[ABTS] en el pocillo (mM)</text>
+          <text x="22" y="175" font-size="15" transform="rotate(-90 22 175)">v₀ (mM/min)</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones de Cinética">
+    <a href="#cin-abts" onclick="jumpSec(event, 'cin-abts')">1 Ensayo ABTS y v₀</a>
+    <a href="#cin-mm" onclick="jumpSec(event, 'cin-mm')">2 Michaelis-Menten</a>
+    <a href="#cin-lineal" onclick="jumpSec(event, 'cin-lineal')">3 Lineweaver-Burk vs Hanes-Woolf</a>
+    <a href="#cin-kcat" onclick="jumpSec(event, 'cin-kcat')">4 Cálculo de kcat</a>
+    <a href="#cin-ej" onclick="jumpSec(event, 'cin-ej')">5 Ejercicios resueltos</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="cin-abts">
+      <h2><span class="num">1</span>Determinación de actividad con ABTS y velocidad inicial (v₀)</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>En el ensayo de la lacasa <b>scSLAC</b> se sigue la oxidación del sustrato <b>ABTS</b> midiendo el aumento de absorbancia a <b>420 nm</b>. La especie que absorbe a esa longitud de onda es el <b>radical catiónico ABTS•⁺ (ABTS oxidado)</b>, cuyo coeficiente de extinción molar es <b>ε₄₂₀ = 36 000 M⁻¹cm⁻¹ = 36 mM⁻¹cm⁻¹ = 0,036 µM⁻¹cm⁻¹</b>.</p>
+          <ul>
+            <li><b>¿Por qué medir en la región lineal inicial (v₀)?</b> Porque al comienzo de la reacción el sustrato se consumió menos de un 10 % ([S] ≈ [S]₀), la concentración de producto es despreciable (no hay reacción inversa ni inhibición por producto) y la enzima aún no sufrió inactivación térmica.</li>
+            <li><b>¿Qué pasa cuando la curva llega a una meseta?</b> La velocidad neta de formación de producto cae a cero porque se agotó el sustrato limitante, se alcanzó el equilibrio químico o la enzima se inactivó.</li>
+            <li><b>Criterios de calidad del práctico:</b>
+              <ol>
+                <li><b>Pendiente ≤ 0,2 ΔAbs/min:</b> si supera este valor, la reacción va demasiado rápido y se pierde linealidad → <em>hay que diluir la enzima</em> y repetir.</li>
+                <li><b>Repetibilidad entre duplicados ≤ 15 %:</b> <code>|P₁ − P₂| / promedio × 100 ≤ 15 %</code>. Si supera el 15 %, el ensayo debe repetirse.</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box form"><span class="lab">Fórmula paso a paso para calcular UI/mL</span>
+            <p>Una <b>Unidad Internacional (UI)</b> es la cantidad de enzima que transforma <b>1 µmol de sustrato por minuto</b>.</p>
+            <div class="eq">UI/mL = <span class="frac"><span>ΔAbs/min</span><span>0,036 µM⁻¹cm⁻¹ · l</span></span> × <span class="frac"><span>V<sub>total</sub></span><span>V<sub>enzima</sub></span></span></div>
+            <p class="meta">Usar ε = 0,036 µM⁻¹cm⁻¹ convierte directamente en µmol/mL·min (UI/mL) al multiplicar por la dilución V<sub>total</sub>/V<sub>enzima</sub>.</p>
+          </div>
+          <div class="box ej"><span class="lab">Ejercicio 2 de Actividad resuelto (Muestras A y B)</span>
+            <p>Condiciones: V<sub>buffer</sub> = 1125 µL + V<sub>ABTS</sub> = 100 µL + V<sub>enz</sub> = 100 µL → <b>V<sub>total</sub> = 1325 µL</b>; l = 1 cm; ε = 0,036 µM⁻¹cm⁻¹. Factor de conversión = <code>(1 / 0,036) × (1325 / 100) = 368,06</code>.</p>
+            <ul>
+              <li><b>Muestra A (P₁ = 0,082; P₂ = 0,090 ΔAbs/min):</b> promedio = 0,086; diferencia = <code>|0,082 - 0,090| / 0,086 × 100 = 9,3 % ≤ 15 %</code> (<b>Aceptada</b>). UI₁ = 30,18 UI/mL; UI₂ = 33,13 UI/mL → <b>31,7 ± 2,1 UI/mL</b>.</li>
+              <li><b>Muestra B (P₁ = 0,145; P₂ = 0,178 ΔAbs/min):</b> promedio = 0,1615; diferencia = <code>|0,145 - 0,178| / 0,1615 × 100 = 20,4 % &gt; 15 %</code> (<b>Debe repetirse</b>). Sus valores individuales darían 53,37 y 65,51 UI/mL (59,4 ± 8,6 UI/mL).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="cin-mm">
+      <h2><span class="num">2</span>Parámetros cinéticos: Km y Vmáx</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>La ecuación de Michaelis-Menten relaciona la velocidad inicial con la concentración de sustrato:</p>
+          <div class="eq">v₀ = <span class="frac"><span>V<sub>máx</sub> · [S]</span><span>K<sub>M</sub> + [S]</span></span></div>
+          <ul>
+            <li><b>Km:</b> concentración de sustrato a la cual <b>v₀ = Vmáx / 2</b>. Es una propiedad intrínseca del par enzima-sustrato en esas condiciones de pH y T; <b>no cambia si agregás el doble de enzima</b>.</li>
+            <li><b>Vmáx:</b> velocidad asintótica cuando todos los sitios activos están saturados con sustrato. Es directamente proporcional a [E]<sub>total</sub> (si duplicás [E], <b>Vmáx se duplica</b>).</li>
+            <li><b>Régimen [S] ≪ Km (orden 1):</b> el denominador es ≈ Km, entonces <code>v₀ ≈ (Vmáx/Km)·[S]</code> (v₀ sube linealmente con [S]).</li>
+            <li><b>Régimen [S] ≫ Km (orden 0):</b> el denominador es ≈ [S], entonces <code>v₀ ≈ Vmáx</code> (la velocidad es independiente de [S]).</li>
+            <li><b>Diseño experimental:</b> hay que usar concentraciones de ABTS <b>por debajo y por encima del Km esperado</b> para definir tanto la pendiente inicial como la zona de saturación.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box mem"><span class="lab">¿Se alcanzó Vmáx a [ABTS] = 25 mM (Ejercicio 1c)?</span>
+            <p>Como Vmáx es una <b>asíntota horizontal</b>, nunca se alcanza al 100 % a concentraciones finitas. Con Vmáx = 4,20 × 10⁻³ mM/min y Km = 2,58 mM, a [ABTS] = 25 mM (casi 10 veces Km):</p>
+            <div class="eq">v₀ = <span class="frac"><span>4,20 × 10⁻³ · 25</span><span>2,58 + 25</span></span> = 3,81 × 10⁻³ mM/min → <b>90,6 % de Vmáx</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="cin-lineal">
+      <h2><span class="num">3</span>Lineweaver-Burk vs. Hanes-Woolf y ajuste no lineal</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>Antes de que existieran programas como GraphPad Prism se transformaba la hipérbola en rectas:</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Método</th><th>Eje Y</th><th>Eje X</th><th>Ordenada al origen</th><th>Pendiente</th></tr></thead>
+              <tbody>
+                <tr><td><b>Lineweaver-Burk</b></td><td>1 / v₀</td><td>1 / [S]</td><td>1 / Vmáx</td><td>Km / Vmáx</td></tr>
+                <tr><td><b>Hanes-Woolf</b></td><td>[S] / v₀</td><td>[S]</td><td>Km / Vmáx</td><td>1 / Vmáx</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box ojo"><span class="lab">¿Cuál se aleja más del ajuste no lineal y por qué?</span><b>Lineweaver-Burk se aleja mucho más.</b> Al invertir los valores (1/[S] y 1/v₀), los puntos de <b>baja concentración de sustrato</b> (que tienen menor señal y mayor error relativo) quedan muy separados a la derecha del gráfico y ejercen una palanca enorme sobre la pendiente. Además, <b>un R² alto (ej. 0,994) en una recta linealizada NO garantiza parámetros exactos</b>, porque la correlación responde al estiramiento artificial de los ejes recíprocos.</div>
+        </div>
+        <div class="txt">
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Parámetro</th><th>Ajuste no lineal</th><th>Lineweaver-Burk</th><th>Hanes-Woolf</th></tr></thead>
+              <tbody>
+                <tr><td><b>Vmáx (mM/min)</b></td><td class="n">4,20 × 10⁻³</td><td class="n">4,43 × 10⁻³</td><td class="n"><b>4,21 × 10⁻³</b></td></tr>
+                <tr><td><b>Km (mM)</b></td><td class="n">2,58</td><td class="n">3,02</td><td class="n"><b>2,66</b></td></tr>
+                <tr><td><b>R²</b></td><td class="n">0,9960</td><td class="n">0,9940</td><td class="n">0,9989</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="meta">Recta Lineweaver-Burk (n=12): <code>1/v₀ = 681,0·(1/[S]) + 225,7</code>.<br>Recta Hanes-Woolf (n=12): <code>[S]/v₀ = 237,6·[S] + 632,5</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="cin-kcat">
+      <h2><span class="num">4</span>Constante catalítica (kcat) y efecto de la pureza</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>La <b>kcat</b> (número de recambio) es el número máximo de moléculas de sustrato convertidas en producto por cada molécula de enzima (o sitio activo) por unidad de tiempo cuando la enzima está saturada:</p>
+          <div class="eq">k<sub>cat</sub> = <span class="frac"><span>V<sub>máx</sub></span><span>[E]<sub>total</sub></span></span> <small>(unidades: min⁻¹ o s⁻¹)</small></div>
+          <ul>
+            <li><b>¿Por qué permite comparar preparaciones distintas?</b> Porque Vmáx depende de cuánta enzima pusiste en el tubo, mientras que kcat normaliza por [E]<sub>total</sub>.</li>
+            <li><b>¿Por qué un kcat alto no basta en biotecnología?</b> Porque si la enzima tiene un Km altísimo (baja afinidad, requiere muchísimo sustrato para trabajar rápido) o es muy termolábil (se inactiva en minutos), su rendimiento industrial será malo.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box ej"><span class="lab">Ejercicio 2 de kcat resuelto paso a paso</span>
+            <ol class="steps">
+              <li><b>[E] en el pocillo (mM):</b> El eluido GF (0,35 mg/mL) se diluyó 1/200 y se pusieron 40 µL en 300 µL finales (dilución 40/300):<br>
+              <code>[E] = 0,35 mg/mL × (1/200) × (40/300) = 2,333 × 10⁻⁴ mg/mL = 2,333 × 10⁻⁴ g/L</code>.<br>
+              Dividiendo por el PM del trímero (110 kDa = 110 000 g/mol):<br>
+              <code>[E] = 2,333 × 10⁻⁴ / 110 000 = 2,12 × 10⁻⁹ M = <b>2,12 × 10⁻⁶ mM</b></code>.</li>
+              <li><b>kcat aparente (asumiendo 100 % pureza):</b><br>
+              <code>kcat = (4,20 × 10⁻³ mM/min) / (2,12 × 10⁻⁶ mM) = <b>1980 min⁻¹ = 33,0 s⁻¹</b></code>.</li>
+              <li><b>Corrección por 80 % de pureza en SDS-PAGE:</b> Como el 20 % de la proteína medida por BCA son contaminantes, la concentración real de scSLAC es menor (<code>0,80 × 2,12 × 10⁻⁶ mM</code>), por lo que <b>el kcat anterior estaba subestimado</b>. El kcat real es:<br>
+              <code>1980 / 0,80 = <b>2475 min⁻¹ = 41,25 s⁻¹</b></code>.</li>
+              <li><b>¿Si usáramos la subunidad (37,5 kDa) en vez del trímero (110 kDa)?</b> La concentración molar de subunidades sería ~2,93 veces mayor (110 / 37,5), por lo que <b>kcat por subunidad sería ~2,93 veces menor</b> (~675 min⁻¹ sin corregir). Por eso siempre hay que aclarar si kcat se expresa por oligómero o por sitio activo/subunidad.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="cin-ej">
+      <h2><span class="num">5</span>Autoevaluación rápida de Cinética</h2>
+      <div class="check">
+        <h4>Verificá las respuestas de múltiple opción y cálculos</h4>
+        <details>
+          <summary><span class="badge">Parte A y C</span>Respuestas de opción múltiple, pendientes 0–30 s vs 30–60 s y tabla de velocidades</summary>
+          <div class="ans">
+            <ul>
+              <li><b>Múltiple opción:</b> 1-<b>c</b> (Km = [S] a Vmáx/2) | 2-<b>b</b> (doble [E] duplica Vmáx y no cambia Km) | 3-<b>d</b> (v₀ se mide en la porción lineal inicial) | 4-<b>a</b> (ordenada = 1/Vmáx) | 5-<b>c</b> (kcat).</li>
+              <li><b>Curva de oxidación de ABTS (Ejercicio 1):</b> lineal de 0 a 30 s. Pendiente 0–30 s = <code>(0,140 - 0,050) / 0,5 min = <b>0,180 ΔAbs/min</b></code> (cumple ≤ 0,2). Pendiente 30–60 s = <code>(0,200 - 0,140) / 0,5 min = <b>0,120 ΔAbs/min</b></code> (cae porque disminuye [S] / se acumula producto). Si superara 0,2 ΔAbs/min habría que diluir la enzima.</li>
+              <li><b>Concentraciones en pocillo (60 µL stock en 300 µL totales → dilución 1/5) y v₀ (÷ 36 mM⁻¹cm⁻¹):</b><br>
+              Stock 2,5 → <b>0,50 mM</b> (v₀ = 0,63 ± 0,05 × 10⁻³ mM/min) | Stock 10 → <b>2,00 mM</b> (1,85 ± 0,09 × 10⁻³) | Stock 20 → <b>4,00 mM</b> (2,57 ± 0,11 × 10⁻³) | Stock 40 → <b>8,00 mM</b> (3,18 ± 0,10 × 10⁻³) | Stock 75 → <b>15,0 mM</b> (3,56 ± 0,08 × 10⁻³) | Stock 125 → <b>25,0 mM</b> (3,81 ± 0,08 × 10⁻³).</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('bca')">← Cuantificación BCA</button>
+        <button type="button" class="btn" onclick="switchTab('inhibicion')">Siguiente: Inhibición y Titulación →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PESTAÑA 4: INHIBICIÓN Y TITULACIÓN (MAGENTA)
+     ======================================================================== -->
+<div id="view-inhibicion" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 4 · Inhibición y Titulación de Sitio Activo</span>
+        <h1>Tripsina, benzamidina y BPTI: mecanismos, Ki y sitio activo</h1>
+        <p class="lead">Cómo distinguir inhibición reversible de irreversible por diálisis, cómo calcular Ki en Lineweaver-Burk, cómo armar el gel de digestión de BSA y cómo hallar la fracción activa del stock.</p>
+      </div>
+      <figure class="pic" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Titulación de sitio activo de tripsina con 1 nM de BPTI: corte con eje X en 4 nM nominales">
+          <line x1="65" y1="240" x2="495" y2="240" stroke="currentColor" stroke-width="2"/>
+          <line x1="65" y1="240" x2="65" y2="25" stroke="currentColor" stroke-width="2"/>
+          <line x1="165" y1="30" x2="165" y2="240" stroke="var(--par)" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="65" y1="240" x2="165" y2="240" stroke="var(--par)" stroke-width="5"/>
+          <circle cx="85" cy="240" r="5" fill="var(--par)"/><circle cx="115" cy="240" r="5" fill="var(--par)"/>
+          <circle cx="140" cy="240" r="5" fill="var(--par)"/><circle cx="165" cy="240" r="6" fill="var(--par)"/>
+          <line x1="165" y1="240" x2="475" y2="48" stroke="var(--par)" stroke-width="4.5"/>
+          <circle cx="242" cy="192" r="5.5" fill="var(--par)"/><circle cx="320" cy="144" r="5.5" fill="var(--par)"/>
+          <circle cx="398" cy="96" r="5.5" fill="var(--par)"/><circle cx="475" cy="48" r="5.5" fill="var(--par)"/>
+          <text x="176" y="222" font-size="14" font-weight="700" fill="var(--par)">Corte eje X = 4,0 nM nominal</text>
+          <text x="176" y="202" font-size="13" fill="var(--soft)">([Tripsina activa] = [BPTI] = 1 nM)</text>
+          <text x="200" y="280" font-size="15">[Tripsina] nominal en ensayo (nM)</text>
+          <text x="22" y="175" font-size="15" transform="rotate(-90 22 175)">v₀ (µM/min)</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones de Inhibición">
+    <a href="#inh-dial" onclick="jumpSec(event, 'inh-dial')">1 Diálisis y reversibilidad</a>
+    <a href="#inh-mec" onclick="jumpSec(event, 'inh-mec')">2 Mecanismos y BAPNA (A vs B)</a>
+    <a href="#inh-dig" onclick="jumpSec(event, 'inh-dig')">3 Digestión BSA y geles</a>
+    <a href="#inh-tit" onclick="jumpSec(event, 'inh-tit')">4 Titulación de sitio activo</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="inh-dial">
+      <h2><span class="num">1</span>Experimento de diálisis (24 h, corte 12 kDa) y reversibilidad</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>En la parte B.a) se preincuba tripsina 1 µM con distintos inhibidores y luego se dializa 24 h a 4 °C con una membrana de corte de <b>12 kDa</b> (los inhibidores de &lt; 12 kDa atraviesan la membrana hacia el buffer externo, mientras que la tripsina queda retenida):</p>
+          <ul>
+            <li><b>Compuestos A (67 % → 98 %) y B (50 % → 97 %):</b> son <b>inhibidores reversibles</b> de bajo peso molecular (&lt; 3 kDa). Al eliminarse el inhibidor libre por difusión a través de la membrana, el equilibrio <code>EI ⇌ E + I</code> se desplaza hacia la disociación completa y la tripsina recupera prácticamente el 100 % de su actividad.</li>
+            <li><b>PMSF (174 Da, 1 % → 1 %):</b> es un <b>inhibidor irreversible covalente</b> de serín proteasas (sulfonila de forma permanente la serina catalítica). Aunque el PMSF libre sale de la bolsa de diálisis, la enzima sigue modificada covalentemente e inactiva.</li>
+            <li><b>BPTI (6,5 kDa, 1 % → 1 %, Ki ≈ 6 × 10⁻¹⁴ M):</b> es un inhibidor proteico <b>pseudo-irreversible / de altísima afinidad</b>. Aunque su masa (6,5 kDa) es menor al corte de 12 kDa, su constante de disociación es tan extremadamente baja (k<sub>off</sub> lentísima) que el complejo tripsina-BPTI prácticamente no se disocia en 24 h.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box facil"><span class="lab">¿Por qué también se dializa el control sin inhibidor?</span>Porque durante 24 h a 4 °C la tripsina puede sufrir cierta <b>autólisis o pérdida espontánea de actividad</b>, además de posibles cambios de volumen por ósmosis. Al expresar las muestras como porcentaje del control dializado en idénticas condiciones, se descarta esa pérdida basal y se aísla el efecto puro de la reversibilidad de cada inhibidor.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="inh-mec">
+      <h2><span class="num">2</span>Mecanismos reversibles y cinética de BAPNA (A vs B)</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>La <b>constante de inhibición (Ki)</b> mide la disociación del complejo enzima-inhibidor (<code>Ki = [E][I]/[EI]</code>). <b>Cuanto menor es Ki, mayor es la afinidad</b> del inhibidor por la enzima.</p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Tipo</th><th>Equilibrio</th><th>Km,ap</th><th>Vmáx,ap</th><th>Lineweaver-Burk</th></tr></thead>
+              <tbody>
+                <tr><td><b>Competitiva</b></td><td>Solo <b>E + I ⇌ EI</b></td><td>Km · (1 + [I]/Ki)</td><td><b>No cambia</b></td><td>Cortan en <b>eje Y</b> (1/Vmáx)</td></tr>
+                <tr><td><b>No competitiva pura</b></td><td><b>E + I ⇌ EI</b> y <b>ES + I ⇌ ESI</b> (igual Ki)</td><td><b>No cambia</b></td><td>Vmáx / (1 + [I]/Ki)</td><td>Cortan en <b>eje X</b> (-1/Km)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box ej"><span class="lab">Ejemplo Benzamidina (Parte A, pregunta 2)</span>
+            <p>Benzamidina (inhibidor <b>competitivo</b>, <code>Ki = 20 µM</code>) a <code>[I] = 40 µM</code> con <code>Km = 0,5 mM</code>:</p>
+            <div class="eq">K<sub>M,ap</sub> = 0,5 mM × (1 + <span class="frac"><span>40 µM</span><span>20 µM</span></span>) = 0,5 × 3 = <b>1,5 mM</b></div>
+          </div>
+        </div>
+        <div class="txt">
+          <p><b>Resultados del ensayo con BAPNA (Parte B.b):</b></p>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Condición</th><th class="n">Vmáx,ap (µM/min)</th><th class="n">Km,ap (mM)</th><th class="n">Pendiente</th><th>Tipo y Ki</th></tr></thead>
+              <tbody>
+                <tr><td><b>Sin inhibidor</b></td><td class="n">1,00</td><td class="n">1,00</td><td class="n">1,00</td><td>Control</td></tr>
+                <tr><td><b>+ A (20 µM)</b></td><td class="n">1,00</td><td class="n"><b>2,00</b></td><td class="n">2,00</td><td><b>Competitiva</b> · Ki = <b>20 µM</b></td></tr>
+                <tr><td><b>+ B (50 µM)</b></td><td class="n"><b>0,50</b></td><td class="n">1,00</td><td class="n">2,00</td><td><b>No comp. pura</b> · Ki = <b>50 µM</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><b>Cálculo Ki(A):</b> <code>2,00 = 1,00 · (1 + 20 µM / Ki) → <b>Ki(A) = 20 µM</b></code>. Compite con BAPNA por E libre; el exceso de sustrato revierte la inhibición (Vmáx intacta).</li>
+            <li><b>Cálculo Ki(B):</b> <code>0,50 = 1,00 / (1 + 50 µM / Ki) → <b>Ki(B) = 50 µM</b></code>. Se une a E y ES formando ESI inactivo (reduce Vmáx sin cambiar Km). <b>A tiene mayor afinidad que B</b> porque su Ki es menor (20 µM &lt; 50 µM).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="inh-dig">
+      <h2><span class="num">3</span>Digestión de BSA por tripsina y BPTI en SDS-PAGE</h2>
+      <div class="cols">
+        <div class="txt">
+          <ol class="steps">
+            <li><b>Orden de agregado obligatorio:</b> <b>Buffer → BPTI → Tripsina → y por último BSA</b>. Así permitís que el inhibidor se una a la tripsina antes de que esta empiece a cortar el sustrato (BSA).</li>
+            <li><b>Volúmenes para 1000 µL finales (Tripsina 2 µM desde stock 50 µM; BSA 1 mg/mL desde stock 10 mg/mL; BPTI stock 0,5 mM = 500 µM):</b>
+              <ul>
+                <li><b>Tripsina (2 µM):</b> <code>(2 × 1000) / 50 = <b>40 µL</b></code> en las 3 condiciones.</li>
+                <li><b>BSA (1 mg/mL):</b> <code>(1 × 1000) / 10 = <b>100 µL</b></code> en las 3 condiciones.</li>
+                <li><b>Sin inhibidor:</b> 0 µL BPTI + <b>860 µL</b> de Buffer.</li>
+                <li><b>BPTI equimolar (2 µM):</b> <code>(2 × 1000) / 500 = <b>4 µL</b></code> BPTI + <b>856 µL</b> de Buffer.</li>
+                <li><b>BPTI 5x (10 µM):</b> <code>(10 × 1000) / 500 = <b>20 µL</b></code> BPTI + <b>840 µL</b> de Buffer.</li>
+              </ul>
+            </li>
+            <li><b>Si la pipeta mínima mide desde 10 µL:</b> no podés medir 4 µL directamente. Hacés una <b>dilución intermedia 1/10 del stock de BPTI</b> (ej. 10 µL de BPTI 0,5 mM + 90 µL de buffer → stock 50 µM) y agregás <b>40 µL</b> de esa dilución (descontando esos 36 µL extra del volumen de buffer: 820 µL de buffer).</li>
+            <li><b>Cómo frenar la reacción y control necesario:</b> Cada alícuota se mezcla inmediatamente con <b>buffer de carga con SDS y agente reductor y se hierve (95–100 °C, 5 min)</b> para desnaturalizar irreversiblemente la tripsina. Además se agrega un <b>control de BSA incubada sola a 37 °C sin tripsina</b> para descartar degradación espontánea o por proteasas contaminantes.</li>
+          </ol>
+        </div>
+        <div class="txt">
+          <div class="box mem"><span class="lab">¿Qué verías en los geles B y C?</span>
+            <ul>
+              <li><b>Gel A (Sin inhibidor):</b> la banda de BSA (~66 kDa) va desapareciendo de 0 a 60 min y aparecen bandas de péptidos más chicos abajo.</li>
+              <li><b>Gel B (BPTI 5x):</b> como BPTI tiene Ki ≈ 6 × 10⁻¹⁴ M y está en exceso 5:1, inhibe el 100 % de la tripsina. La banda de <b>BSA (~66 kDa) permanece intacta e igual de intensa</b> en todos los tiempos (0 a 60 min), sin fragmentos de degradación (más una banda tenue de BPTI a 6,5 kDa y tripsina a 23,3 kDa).</li>
+              <li><b>Gel C (BPTI 0,5x = mitad de BPTI que de tripsina):</b> la mitad de las moléculas de tripsina quedan bloqueadas 1:1 y la otra mitad queda libre y activa. Por lo tanto, la digestión ocurre a la <b>mitad de velocidad</b>: la banda de 66 kDa disminuye más lentamente que en el Gel A (a los 60 min se ve un patrón similar al de 30 min del Gel A).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="inh-tit">
+      <h2><span class="num">4</span>Titulación de sitio activo con BPTI</h2>
+      <div class="cols">
+        <div class="txt">
+          <p>Una preparación comercial de tripsina suele contener moléculas inactivas o autolisadas que suman proteína total pero no catalizan. Para saber cuánta enzima es <b>catalíticamente activa</b> se titula con un inhibidor estequiométrico (1:1) de altísima afinidad como el <b>BPTI</b>.</p>
+          <ul>
+            <li><b>Zona plana (v₀ = 0, de 0 a 4 nM nominales):</b> toda la tripsina activa agregada es secuestrada inmediatamente por el BPTI presente en el tubo (1 nM), por lo que no queda enzima libre para hidrolizar el sustrato.</li>
+            <li><b>Punto de quiebre / corte con el eje X (4 nM nominales):</b> a partir de este punto todo el BPTI está saturado (<code>[Tripsina activa] = [BPTI] = 1 nM</code>). Al seguir agregando tripsina aparece enzima libre y la velocidad sube linealmente.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box ej"><span class="lab">Cálculo de la concentración activa del stock</span>
+            <p>De la recta <code>V = 6,10 × 10⁻⁵ · [tripsina] − 2,44 × 10⁻⁴</code>, cuando V = 0 el corte con el eje X es:</p>
+            <div class="eq">[Tripsina]<sub>nominal</sub> = <span class="frac"><span>2,44 × 10⁻⁴</span><span>6,10 × 10⁻⁵</span></span> = <b>4,0 nM</b></div>
+            <p>En ese punto, los <b>4,0 nM nominales</b> aportan exactamente <b>1,0 nM de tripsina activa</b> (igual a [BPTI]). Por lo tanto:</p>
+            <ul>
+              <li><b>Fracción activa:</b> <code>1,0 nM / 4,0 nM = <b>0,25 (25 %)</b></code>.</li>
+              <li><b>Concentración activa en el stock (80 µM nominal):</b> <code>80 µM × 0,25 = <b>20 µM</b></code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('cinetica')">← Actividad y Cinética</button>
+        <button type="button" class="btn" onclick="switchTab('estabilidad')">Siguiente: pH, Temp y Simulacro →</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ========================================================================
+     PESTAÑA 5: pH, TEMP Y SIMULACRO (AMBER)
+     ======================================================================== -->
+<div id="view-estabilidad" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 5 · Efecto del pH y la Temperatura</span>
+        <h1>Actividad óptima vs. Estabilidad enzimática + Simulacro</h1>
+        <p class="lead">La distinción conceptual que más toman en preguntas teóricas y de gráficos: por qué una enzima puede tener su máximo a 50 °C en 2 minutos y destruirse si la dejás 2 horas a esa misma temperatura.</p>
+      </div>
+      <figure class="pic" style="margin:0">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Comparación entre Estabilidad frente a la temperatura tras 2 horas de scSLAC y TvLAC">
+          <line x1="60" y1="245" x2="490" y2="245" stroke="currentColor" stroke-width="2"/>
+          <line x1="60" y1="245" x2="60" y2="25" stroke="currentColor" stroke-width="2"/>
+          <!-- scSLAC -->
+          <polyline points="80,45 180,55 280,78 380,136 475,227" fill="none" stroke="var(--blue)" stroke-width="4"/>
+          <circle cx="80" cy="45" r="5" fill="var(--blue)"/><circle cx="180" cy="55" r="5" fill="var(--blue)"/>
+          <circle cx="280" cy="78" r="5" fill="var(--blue)"/><circle cx="380" cy="136" r="5" fill="var(--blue)"/><circle cx="475" cy="227" r="5" fill="var(--blue)"/>
+          <!-- TvLAC -->
+          <polyline points="80,50 180,65 280,101 380,183 475,239" fill="none" stroke="var(--lip)" stroke-width="4"/>
+          <rect x="75" y="45" width="10" height="10" fill="var(--lip)"/><rect x="175" y="60" width="10" height="10" fill="var(--lip)"/>
+          <rect x="275" y="96" width="10" height="10" fill="var(--lip)"/><rect x="375" y="178" width="10" height="10" fill="var(--lip)"/><rect x="470" y="234" width="10" height="10" fill="var(--lip)"/>
+          <text x="330" y="42" font-size="14" font-weight="700" fill="var(--blue)">● scSLAC (más estable)</text>
+          <text x="330" y="64" font-size="14" font-weight="700" fill="var(--lip)">■ TvLAC</text>
+          <text x="72" y="266" font-size="13">4°C</text><text x="170" y="266" font-size="13">25°C</text><text x="270" y="266" font-size="13">37°C</text><text x="370" y="266" font-size="13">50°C</text><text x="465" y="266" font-size="13">70°C</text>
+          <text x="195" y="288" font-size="15">Temperatura de incubación (2 h)</text>
+          <text x="22" y="185" font-size="15" transform="rotate(-90 22 185)">Actividad remanente (%)</text>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Secciones de Estabilidad">
+    <a href="#est-dif" onclick="jumpSec(event, 'est-dif')">1 Actividad vs Estabilidad</a>
+    <a href="#est-ph" onclick="jumpSec(event, 'est-ph')">2 Efecto del pH</a>
+    <a href="#est-temp" onclick="jumpSec(event, 'est-temp')">3 Efecto de la temperatura</a>
+    <a href="#est-sim" onclick="jumpSec(event, 'est-sim')">4 Simulacro integrador</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="est-dif">
+      <h2><span class="num">1</span>La diferencia fundamental: Óptimos vs. Estabilidad</h2>
+      <div class="txt">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Aspecto</th><th>Óptimos de Actividad</th><th>Estabilidad Enzimática</th></tr></thead>
+            <tbody>
+              <tr><td><b>Cómo se hace el ensayo</b></td><td>Se mide la velocidad inicial en un <b>ensayo corto (2 min)</b> directamente a cada pH o temperatura con exceso de sustrato.</td><td>Se <b>preincuba la enzima sin sustrato durante un tiempo largo (2 h)</b> a distintos pH o T, y luego se mide la <b>actividad remanente (%)</b> en una condición común estándar (ABTS, pH 4,5, T ambiente).</td></tr>
+              <tr><td><b>Qué mide</b></td><td>La eficiencia catalítica instantánea (estado de ionización del sitio activo y energía cinética).</td><td>La resistencia estructural de la proteína a desplegarse o inactivarse con el paso del tiempo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="est-ph">
+      <h2><span class="num">2</span>Efecto del pH: actividad relativa vs. estabilidad tras 2 h</h2>
+      <div class="cols">
+        <div class="txt">
+          <h3>A. Actividad relativa en ensayo corto (2 min)</h3>
+          <ul>
+            <li><b>pH óptimo observado = 5,0 (100 %):</b> es el pH al cual los residuos ionizables del sitio activo (y del sustrato) tienen el estado de protonación ideal para unir el sustrato y catalizar.</li>
+            <li><b>pH 7 (48 %) y pH 8 (20 %):</b> la scSLAC es una lacasa de óptimo ácido, por lo que a pH neutro o alcalino pierde gran parte de su velocidad (a pH 8 genera producto mucho más lento que a pH 5).</li>
+            <li><b>¿Qué ocurre a pH 2 (8 %) y pH 9 (6 %)?</b> La caída puede deberse a <b>cambios reversibles en la ionización</b> de cadenas laterales del sitio activo o a <b>desnaturalización irreversible</b> por repulsión de cargas. <em>¿Cómo averiguarlo?</em> Incubando la enzima a pH 2 o 9 y luego volviéndola a llevar a <b>pH 5</b> para medir su actividad: si recupera el ~100 %, era solo ionización reversible; si no recupera, hubo desnaturalización.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <h3>B. Estabilidad frente al pH tras 2 h (scSLAC vs. TvLAC)</h3>
+          <ul>
+            <li><b>A pH 6:</b> <b>scSLAC</b> conserva mayor actividad remanente (~78 %) que TvLAC (~67 %).</li>
+            <li><b>Estimación para scSLAC a pH 3:</b> del gráfico se lee ~42 % de actividad remanente tras 2 h. Si la actividad inicial fue <code>0,80 UI/mL</code>, después de 2 h queda: <code>0,80 × 0,42 = <b>0,34 UI/mL</b></code>.</li>
+            <li><b>Mayor pérdida:</b> ocurre a <b>pH 10</b> para ambas enzimas (scSLAC cae a ~12 % y TvLAC a ~5 %).</li>
+            <li><b>Rango óptimo de conservación y limitación:</b> ambas se conservan mejor entre <b>pH 4,5 y 6,0</b> (siendo scSLAC más estable en todo el rango). <em>Limitación:</em> solo se evaluó un único tiempo (2 h) y puntos discretos muy espaciados (ej. no hay datos entre pH 7 y 10), por lo que no permite calcular constantes de inactivación ni vidas medias (t₁/₂).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="est-temp">
+      <h2><span class="num">3</span>Efecto de la temperatura: actividad vs. termoestabilidad</h2>
+      <div class="cols">
+        <div class="txt">
+          <ul>
+            <li><b>Temperatura óptima en ensayo de 2 min = 50 °C (100 %):</b> al subir la temperatura desde 10 °C hasta 50 °C aumenta la energía cinética molecular y se supera más rápido la barrera de activación (ecuación de Arrhenius).</li>
+            <li><b>¿Se desnaturalizó a 10–20 °C (12–30 %)?</b> <b>No.</b> La actividad es baja simplemente por menor agitación térmica y menor frecuencia de colisiones productivas; al calentarla a 50 °C la enzima trabaja al 100 %.</li>
+            <li><b>Caída a 70 °C (24 %) y 80 °C (4 %):</b> la energía térmica rompe las interacciones débiles (puentes de hidrógeno, interacciones hidrofóbicas) que mantienen el plegamiento 3D → <b>desnaturalización térmica</b>.</li>
+          </ul>
+        </div>
+        <div class="txt">
+          <div class="box ojo"><span class="lab">Trampa de parcial: proceso industrial de 8 h a 60 °C</span>Mirando solo el gráfico de actividad de 2 minutos (donde a 60 °C tiene ~72 % de actividad relativa), <b>NO podés asegurar que sirva para trabajar 8 horas a 60 °C</b>, porque ese gráfico no mide estabilidad en el tiempo. De hecho, en el gráfico de estabilidad térmica tras 2 h (máxima estabilidad a <b>4 °C</b>: ~98 % scSLAC y ~96 % TvLAC), ya a <b>50 °C</b> scSLAC cae al 54 % y TvLAC al 31 % (si TvLAC partía de 1,20 UI/mL, a las 2 h le quedan <code>1,20 × 0,31 = <b>0,37 UI/mL</b></code>), y a 70 °C ambas pierden más del 90 % de actividad.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="est-sim">
+      <h2><span class="num">4</span>Simulacro integrador de repaso (con cronómetro)</h2>
+      <div class="timer">
+        <div>
+          <div class="big" id="clk">45:00</div>
+          <span style="font-size:14px">Tiempo sugerido de repaso</span>
+        </div>
+        <button type="button" onclick="startTimer()">▶ Iniciar</button>
+        <button type="button" onclick="pauseTimer()">⏸ Pausar</button>
+        <button type="button" onclick="resetTimer()">↺ Reiniciar</button>
+      </div>
+      <div class="check">
+        <h4>5 preguntas integradoras tipo examen — resolvelas antes de abrir</h4>
+
+        <details>
+          <summary><span class="badge">Pregunta 1</span>Un alumno suma las UI totales del Eluido IMAC (80 UI) y del Eluido SEC (72 UI) para calcular el rendimiento global. ¿Qué error cometió?</summary>
+          <div class="ans">El eluido de SEC se prepara aplicando el eluido de IMAC en la columna G-25; no es una fracción paralela. El rendimiento global se calcula únicamente con el producto final obtenido (72 UI ÷ UI iniciales del clarificado × 100).</div>
+        </details>
+
+        <details>
+          <summary><span class="badge">Pregunta 2</span>En un ensayo BCA, el lavado sin diluir da A₅₆₂ = 0,264 y el blanco promedio es 0,109. El estándar más bajo (0,2 mg/mL) tiene A<sub>neta</sub> = 0,254. ¿Qué informás para proteína y para actividad específica si su actividad es 0,050 UI/mL?</summary>
+          <div class="ans">A<sub>neta</sub> del lavado = 0,264 - 0,109 = 0,155 &lt; 0,254 (por debajo del límite de cuantificación). Se informa proteína <b>«&lt; 0,2 mg/mL»</b> y actividad específica <b>«&gt; 0,25 UI/mg»</b> (ya que 0,050 / 0,20 = 0,25 es una cota mínima).</div>
+        </details>
+
+        <details>
+          <summary><span class="badge">Pregunta 3</span>Al duplicar la concentración de scSLAC en el pocillo, ¿qué pasa con Vmáx, Km y kcat?</summary>
+          <div class="ans"><b>Vmáx se duplica</b> (porque Vmáx = kcat · [E]<sub>total</sub>), mientras que <b>Km y kcat no cambian</b>, ya que ambos son constantes intrínsecas de la enzima independientes de la cantidad agregada.</div>
+        </details>
+
+        <details>
+          <summary><span class="badge">Pregunta 4</span>Un inhibidor reduce Vmáx de 2,0 a 1,0 µM/min sin modificar Km cuando se agrega a 30 µM. ¿Qué tipo de inhibición es y cuánto vale su Ki?</summary>
+          <div class="ans">Es <b>inhibición no competitiva pura</b> (se une con igual afinidad a E y ES, disminuyendo Vmáx,ap sin cambiar Km). Como Vmáx se redujo a la mitad, <code>1 + [I]/Ki = 2 → <b>Ki = 30 µM</b></code>.</div>
+        </details>
+
+        <details>
+          <summary><span class="badge">Pregunta 5</span>Tras preincubar scSLAC 2 h a 70 °C, la actividad remanente medida a 25 °C y pH 4,5 es del 9 %. ¿Significa que su velocidad instantánea a 70 °C era baja?</summary>
+          <div class="ans">No necesariamente. La actividad remanente baja tras 2 h indica <b>baja termoestabilidad</b> (desnaturalización irreversible acumulada durante la incubación prolongada), mientras que en los primeros segundos a 70 °C la catálisis inicial puede ser alta antes de que la proteína se despliegue.</div>
+        </details>
+      </div>
+
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('inhibicion')">← Inhibición y Titulación</button>
+        <button type="button" class="btn" onclick="switchTab('inicio')">Volver al Inicio ⌂</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>Guía de Estudio · Enzimología Aplicada (Purificación IMAC/SEC, BCA, Cinética scSLAC-ABTS, Inhibición Tripsina-BPTI y Estabilidad).</footer>
+
+<script>
+// --------------------------------------------------------------------------
+// Almacenamiento seguro (evita errores en entornos iframe sin localStorage)
+// --------------------------------------------------------------------------
+function saveLocal(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+function readLocal(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+// --------------------------------------------------------------------------
+// Cambio de tema claro / oscuro
+// --------------------------------------------------------------------------
+function toggleTheme() {
+  const root = document.documentElement;
+  const cur = root.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  saveLocal('enz_theme', next);
+}
+(function initTheme() {
+  const saved = readLocal('enz_theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+})();
+
+// --------------------------------------------------------------------------
+// Navegación instantánea entre pestañas sin recargar
+// --------------------------------------------------------------------------
+const TAB_THEMES = {
+  inicio: 'm-home',
+  purificacion: 'm-tea',
+  bca: 'm-esp',
+  cinetica: 'm-enz',
+  inhibicion: 'm-par',
+  estabilidad: 'm-lip'
+};
+
+function switchTab(tabId) {
+  if (!TAB_THEMES[tabId]) tabId = 'inicio';
+
+  // Ocultar todas las vistas y mostrar la elegida
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + tabId);
+  if (target) target.classList.add('active');
+
+  // Actualizar estado activo de los botones de navegación
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    if (btn.dataset.tab === tabId) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
+
+  // Aplicar acento de color al body
+  document.body.className = TAB_THEMES[tabId];
+
+  // Subir suavemente al inicio de la vista
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Desplazamiento interno suave dentro de la pestaña activa
+function jumpSec(ev, id) {
+  ev.preventDefault();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// --------------------------------------------------------------------------
+// Hoja de ruta interactiva con barra de progreso
+// --------------------------------------------------------------------------
+const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+function updateProg() {
+  let done = 0;
+  boxes.forEach(b => {
+    if (readLocal('enz_' + b.dataset.k) === '1') b.checked = true;
+    if (b.checked) done++;
+  });
+  const pbar = document.getElementById('pbar');
+  const ptext = document.getElementById('ptext');
+  if (pbar) pbar.style.width = (done / boxes.length * 100) + '%';
+  if (ptext) ptext.textContent = done + ' de ' + boxes.length + ' objetivos completados';
+}
+boxes.forEach(b => b.addEventListener('change', () => {
+  saveLocal('enz_' + b.dataset.k, b.checked ? '1' : '0');
+  updateProg();
+}));
+updateProg();
+
+// --------------------------------------------------------------------------
+// Cronómetro del simulacro (45:00)
+// --------------------------------------------------------------------------
+let sec = 45 * 60;
+let iv = null;
+
+function renderClk() {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  const el = document.getElementById('clk');
+  if (el) el.textContent = m + ':' + s;
+}
+function startTimer() {
+  if (iv) return;
+  iv = setInterval(() => {
+    if (sec > 0) {
+      sec--;
+      renderClk();
+    } else {
+      clearInterval(iv);
+      iv = null;
+    }
+  }, 1000);
+}
+function pauseTimer() {
+  if (iv) {
+    clearInterval(iv);
+    iv = null;
+  }
+}
+function resetTimer() {
+  pauseTimer();
+  sec = 45 * 60;
+  renderClk();
+}
+</script>
+</body>
+</html>
