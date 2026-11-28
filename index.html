@@ -61,6 +61,7 @@ body.m-esp  { --mod: var(--esp); --mod-bg: var(--esp-bg); }
 body.m-enz  { --mod: var(--enz); --mod-bg: var(--enz-bg); }
 body.m-par  { --mod: var(--par); --mod-bg: var(--par-bg); }
 body.m-lip  { --mod: var(--lip); --mod-bg: var(--lip-bg); }
+body.m-blue { --mod: var(--blue); --mod-bg: var(--blue-bg); }
 
 a {
   color: inherit;
@@ -147,6 +148,7 @@ li { margin: 6px 0; }
 .tab-btn.enz  { background: var(--enz-bg); }
 .tab-btn.par  { background: var(--par-bg); }
 .tab-btn.lip  { background: var(--lip-bg); }
+.tab-btn.blue { background: var(--blue-bg); }
 .tab-btn[aria-current="page"] {
   border-color: var(--mod);
   box-shadow: 0 2px 8px color-mix(in srgb, var(--mod) 25%, transparent);
@@ -432,6 +434,9 @@ details .ans { padding: 8px 0 14px; border-top: 1px dashed var(--line); }
 .mod-card.enz { background: var(--enz-bg); border-color: var(--enz); }
 .mod-card.par { background: var(--par-bg); border-color: var(--par); }
 .mod-card.lip { background: var(--lip-bg); border-color: var(--lip); }
+.mod-card.blue { background: var(--blue-bg); border-color: var(--blue); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15em, 1fr)); gap: 16px; margin: 16px 0; }
+.card { border-radius: 18px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); }
 .mod-card .go { display: inline-block; margin-top: 10px; font-weight: 700; font-size: 15px; }
 
 .chk label {
@@ -549,6 +554,7 @@ footer {
       <button type="button" class="tab-btn enz"  data-tab="cinetica" onclick="switchTab('cinetica')">3. Actividad y Cinética</button>
       <button type="button" class="tab-btn par"  data-tab="inhibicion" onclick="switchTab('inhibicion')">4. Inhibición y Titulación</button>
       <button type="button" class="tab-btn lip"  data-tab="estabilidad" onclick="switchTab('estabilidad')">5. pH, Temp y Simulacro</button>
+      <button type="button" class="tab-btn blue" data-tab="modelo" onclick="switchTab('modelo')">6. Parcial Modelo 2026</button>
     </nav>
     <button class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Cambiar tema claro u oscuro">🌓 Tema</button>
   </div>
@@ -628,6 +634,11 @@ footer {
           <p>Diferencia clave entre actividad óptima (2 min) y estabilidad (2 h), curvas scSLAC vs TvLAC y preguntas integradoras con cronómetro.</p>
           <span class="go">Entrar al módulo 5 →</span>
         </button>
+        <button type="button" class="mod-card blue" onclick="switchTab('modelo')">
+          <h3>6 · Parcial Modelo (Feb 2026)</h3>
+          <p>Los 5 ejercicios completos del parcial modelo resueltos: HIC (octyl-agarosa + Tritón), lipasas con p-NPB/p-NPP, error de diseño en estabilidad e inhibición acompetitiva.</p>
+          <span class="go">Entrar al parcial modelo →</span>
+        </button>
       </div>
     </section>
 
@@ -647,6 +658,7 @@ footer {
             <label><input type="checkbox" data-k="c6"><span><b>6. Cálculo de kcat:</b> Pasar de mg/mL a mM usando 110 kDa (trímero) vs 37,5 kDa (subunidad) y corregir por 80 % de pureza.</span></label>
             <label><input type="checkbox" data-k="c7"><span><b>7. Inhibición y titulación:</b> Calcular Ki competitivo y no competitivo, y hallar la concentración activa del stock de tripsina con BPTI.</span></label>
             <label><input type="checkbox" data-k="c8"><span><b>8. Actividad vs Estabilidad:</b> Diferenciar un ensayo directo de 2 min de una preincubación de 2 h seguida de medida en condición estándar.</span></label>
+            <label><input type="checkbox" data-k="c9"><span><b>9. Parcial Modelo 2026:</b> Resolver HIC + Tritón X-100, ensayos con p-NPB (ε₄₀₀ = 0,015 µM⁻¹cm⁻¹), inhibición acompetitiva y crítica de diseño experimental.</span></label>
           </div>
         </div>
 
@@ -670,6 +682,7 @@ footer {
               <li><b>kcat (min⁻¹ o s⁻¹):</b> Vmáx (mM/min) / [E]<sub>total</sub> (mM)</li>
               <li><b>Inhibición competitiva:</b> Km,ap = Km · (1 + [I] / Ki)</li>
               <li><b>Inhibición no competitiva pura:</b> Vmáx,ap = Vmáx / (1 + [I] / Ki)</li>
+              <li><b>Inhibición acompetitiva:</b> Vmáx,ap = Vmáx / (1 + [I]/Ki) y Km,ap = Km / (1 + [I]/Ki)</li>
             </ul>
           </div>
         </div>
@@ -1554,14 +1567,149 @@ footer {
         </details>
       </div>
 
-      <div class="next">
+     <div class="next">
         <button type="button" class="btn" onclick="switchTab('inhibicion')">← Inhibición y Titulación</button>
+        <button type="button" class="btn" onclick="switchTab('modelo')">Siguiente: Parcial Modelo 2026 →</button>
+      </div>
+    </section>
+  </div>
+</div>
+<!-- ========================================================================
+     PESTAÑA 6: PARCIAL MODELO FEBRERO 2026 (BLUE)
+     ======================================================================== -->
+<div id="view-modelo" class="view">
+  <div class="hero">
+    <div class="in">
+      <div>
+        <span class="tag">Módulo 6 · Parcial Modelo de Laboratorio (Febrero 2026)</span>
+        <h1>Parcial modelo completo: lipasas, HIC, diseño experimental e inhibición acompetitiva</h1>
+        <p class="lead">Todo el examen modelo resuelto y comentado paso a paso. Prestá especial atención a los 4 giros respecto a los repartidos: HIC con Tritón X-100, sustratos p-NPB/p-NPP, falla de diseño en termoestabilidad e inhibición acompetitiva.</p>
+      </div>
+      <div class="pic" style="margin:0">
+        <div class="grid" style="margin:0;grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="card" style="background:var(--tea-bg)"><div class="big">9,87×</div><p style="margin:0;font-size:15px"><b>Prob. 1:</b> Purif. HIC + G-25 (Rend. 36,4 %)</p></div>
+          <div class="card" style="background:var(--enz-bg)"><div class="big">216</div><p style="margin:0;font-size:15px"><b>Prob. 2:</b> UI/mL stock BTL2 (p-NPB)</p></div>
+          <div class="card" style="background:var(--esp-bg)"><div class="big">229 s⁻¹</div><p style="margin:0;font-size:15px"><b>Prob. 3:</b> kcat lipasa TLL con p-NPP</p></div>
+          <div class="card" style="background:var(--par-bg)"><div class="big">12 µM</div><p style="margin:0;font-size:15px"><b>Prob. 5:</b> Ki inhibidor acompetitivo</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Problemas del Parcial Modelo">
+    <a href="#mod-p1" onclick="jumpSec(event, 'mod-p1')">Problema 1 (HIC y G-25)</a>
+    <a href="#mod-p2" onclick="jumpSec(event, 'mod-p2')">Problema 2 (p-NPB)</a>
+    <a href="#mod-p3" onclick="jumpSec(event, 'mod-p3')">Problema 3 (TLL y kcat)</a>
+    <a href="#mod-p4" onclick="jumpSec(event, 'mod-p4')">Problema 4 (Diseño T)</a>
+    <a href="#mod-p5" onclick="jumpSec(event, 'mod-p5')">Problema 5 (Acompetitivo)</a>
+  </nav>
+
+  <div class="wrap">
+    <section class="sec" id="mod-p1">
+      <h2><span class="num">1</span>Los 5 problemas del Parcial Modelo resueltos</h2>
+      <p class="txt">Intentá plantear cada ejercicio en papel antes de abrir la solución desplegable:</p>
+
+      <div class="check">
+
+        <details open id="mod-p1-det">
+          <summary><span class="badge">Problema 1</span>Purificación de lipasa BTL2 por HIC (Octyl-agarosa) + Gel filtración G-25</summary>
+          <div class="ans">
+            <p><b>Enunciado resumido:</b> 20 mL de clarificado (55 UI totales; 19 mg/mL) se incuban 30 min en <em>batch</em> con octyl-agarosa. Percolado: 20 mL (2,4 UI; 17 mg/mL). Lavado: 20 mL (0,05 UI; 1,3 mg/mL). Eluido con 2,5 mL de buffer con 0,5 % Tritón X-100, pasado entero por columna G-25 (&lt; 5 kDa), recuperándose 3,5 mL de Eluido GF (20 UI totales; 4 mg/mL).</p>
+            <ul>
+              <li><b>a) Rendimiento y Factor de purificación:</b><br>
+              • Masa inicial = 20 mL × 19 mg/mL = <b>380 mg</b> → Act. específica inicial = 55 UI / 380 mg = <b>0,145 UI/mg</b>.<br>
+              • Masa final (Eluido GF) = 3,5 mL × 4 mg/mL = <b>14 mg</b> → Act. específica final = 20 UI / 14 mg = <b>1,43 UI/mg</b>.<br>
+              • <b>Rendimiento (%)</b> = (20 UI / 55 UI) × 100 = <b>36,4 %</b>.<br>
+              • <b>Factor de purificación</b> = 1,43 / 0,145 = <b>9,87 veces</b>.</li>
+              <li><b>b) ¿Conviene aumentar el tiempo de incubación con octyl-agarosa para mejorar el rendimiento?</b><br>
+              <b>No está justificado.</b> En el percolado solo aparecen 2,4 UI de las 55 UI iniciales (apenas 4,4 %), lo que demuestra que <b>la mayor parte de BTL2 ya quedó retenida en la matriz</b> durante los 30 min. La caída a 20 UI (36,4 %) ocurre después (elución incompleta con Tritón, manipulación, inactivación o gel filtración); habría que revisar esas etapas antes de alargar la unión.</li>
+              <li><b>c) Gel filtración final (G-25):</b><br>
+              • <b>i) Para qué se realiza:</b> Para separar por tamaño hidrodinámico y <b>remover el detergente Tritón X-100</b> usado en la elución.<br>
+              • <b>ii) Por qué BTL2 eluye en el volumen muerto (V₀):</b> La matriz G-25 tiene poros de exclusión &lt; 5 kDa. La lipasa (~60 kDa) es demasiado grande para entrar en los poros, viaja por el espacio intersticial entre partículas y eluye primero en V₀.<br>
+              • <b>iii) El Tritón eluye antes o después:</b> <b>Después</b> que la lipasa. Las moléculas libres de Tritón son mucho más pequeñas, ingresan en los poros de la matriz, recorren un volumen mayor de columna y eluyen más tarde.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="mod-p2">
+          <summary><span class="badge">Problema 2</span>Actividad de lipasa BTL2 frente a p-NPB a 400 nm (ε = 0,015 µM⁻¹cm⁻¹)</summary>
+          <div class="ans">
+            <p><b>Datos:</b> Stock 4 mg/mL (60 kDa); ensayo en cubeta (l = 1 cm) con 2 mL buffer + 20 µL p-NPB + 5 µL de dilución 1/50 de lipasa (<b>V<sub>total</sub> = 2,025 mL</b>). Pendiente a 400 nm = 0,16 Abs/min; ε₄₀₀ = 0,015 µM⁻¹cm⁻¹.</p>
+            <ul>
+              <li><b>a) ¿A qué molécula corresponde ε₄₀₀ = 0,015 µM⁻¹cm⁻¹?</b><br>
+              Al <b>p-nitrofenol / ion p-nitrofenolato</b> (producto amarillo liberado por hidrólisis del enlace éster del sustrato p-NPB, que absorbe a 400 nm).</li>
+              <li><b>b) Velocidad de reacción y UI/mL del stock:</b><br>
+              • <b>Velocidad en cubeta:</b> <code>v = 0,16 Abs/min ÷ (0,015 µM⁻¹cm⁻¹ × 1 cm) = <b>10,67 µM/min</b></code>.<br>
+              • <b>Velocidad absoluta en el volumen de reacción (2,025 mL = 0,002025 L):</b> <code>10,67 µmol/(L·min) × 0,002025 L = <b>0,0216 µmol/min</b></code> (equivalente a 0,0216 UI en la cubeta).<br>
+              • <b>Actividad de la dilución 1/50 (se agregaron 5 µL = 0,005 mL):</b> <code>0,0216 µmol/min ÷ 0,005 mL = <b>4,32 UI/mL</b></code>.<br>
+              • <b>Actividad de la solución stock:</b> <code>4,32 UI/mL × 50 = <b>216 UI/mL</b></code>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="mod-p3">
+          <summary><span class="badge">Problema 3</span>Cinética de lipasa TLL con p-NPB y p-NPP: diluciones, Lineweaver-Burk y kcat</summary>
+          <div class="ans">
+            <p><b>Datos:</b> Stock TLL = 2 mg/mL (60 kDa); ensayo: 4 mL buffer + 40 µL sustrato + 5 µL dilución 1/50 de lipasa (<b>V<sub>total</sub> = 4,045 mL</b>). Dobles recíprocos: p-NPB <code>y = 20,1x + 88,5</code>; p-NPP <code>y = 10,2x + 88,2</code>.</p>
+            <ul>
+              <li><b>a) Preparación de 0,5 mL (500 µL) de soluciones de p-NPB en acetonitrilo desde stock 4 M (4000 mM):</b><br>
+              • Para <b>5 mM:</b> <code>V<sub>stock</sub> = (5 × 500) / 4000 = <b>0,625 µL</b></code> de p-NPB 4 M + <code><b>499,375 µL</b></code> de acetonitrilo.<br>
+              • Para <b>400 mM:</b> <code>V<sub>stock</sub> = (400 × 500) / 4000 = <b>50 µL</b></code> de p-NPB 4 M + <code><b>450 µL</b></code> de acetonitrilo.</li>
+              <li><b>b) Vmáx, KM y kcat con p-NPP (y = 10,2x + 88,2):</b><br>
+              • <b>Vmáx:</b> <code>1 / 88,2 = <b>0,01134 mM/min</b></code>.<br>
+              • <b>KM:</b> <code>pendiente × Vmáx = 10,2 / 88,2 = <b>0,1156 mM</b></code>.<br>
+              • <b>[E] en la cubeta (4,045 mL):</b><br>
+                <code>[E]<sub>stock</sub> = 2 g/L ÷ 60 000 g/mol = 3,333 × 10⁻⁵ M</code> → dilución 1/50 = <code>6,667 × 10⁻⁷ M</code>.<br>
+                <code>[E]<sub>final</sub> = (6,667 × 10⁻⁷ M × 0,005 mL) / 4,045 mL = 8,24 × 10⁻¹⁰ M = <b>8,24 × 10⁻⁷ mM</b></code>.<br>
+              • <b>kcat:</b> <code>0,01134 mM/min ÷ (8,24 × 10⁻⁷ mM) = <b>1,38 × 10⁴ min⁻¹ = 229 s⁻¹</b></code>.</li>
+              <li><b>c) Mayor afinidad aparente:</b> Por <b>p-NPP</b>, porque su KM es menor (<code>0,116 mM</code> vs <code>0,227 mM</code> para p-NPB; a menor KM, mayor afinidad aparente).</li>
+              <li><b>d) Meseta en la figura A:</b> Representa la aproximación asintótica a <b>Vmáx</b>: a concentraciones altas de sustrato todos los sitios activos están ocupados (enzima saturada) y agregar más sustrato no aumenta la velocidad.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="mod-p4">
+          <summary><span class="badge">Problema 4</span>Crítica de diseño experimental: estabilidad térmica de Lipasa TLL2 (25 °C vs 45 °C)</summary>
+          <div class="ans">
+            <p><b>Error de María:</b> Preparó dos alícuotas, midió T=0 a 35 °C, pero luego <b>incubó AMBAS 60 min a 35 °C</b> y al final <em>midió</em> una a 25 °C y otra a 45 °C.</p>
+            <ul>
+              <li><b>a) Por qué la temperatura afecta la estabilidad:</b> El aumento de temperatura incrementa la agitación térmica y puede romper interacciones débiles que sostienen la estructura 3D, favoreciendo el desplegamiento, la agregación y la pérdida reversible o irreversible de la conformación del sitio activo.</li>
+              <li><b>b) ¿Está bien diseñado? No.</b> María varió la <em>temperatura de medida</em> (25 °C vs 45 °C) tras incubar ambas a 35 °C, por lo que midió el efecto instantáneo de la temperatura sobre la catálisis (Arrhenius) y <b>no</b> la estabilidad térmica durante 60 min.<br>
+              <b>Diseño corregido:</b>
+              <ol>
+                <li>Preparar alícuotas equivalentes de la enzima a pH 7 y medir la actividad inicial (T = 0) siempre en la condición estándar (<b>pH 7 y 35 °C</b>, por duplicado).</li>
+                <li>Incubar una serie de alícuotas a <b>25 °C</b> y otra serie a <b>45 °C</b> durante 60 minutos (sin sustrato).</li>
+                <li>Al cumplirse los 60 min, llevar todas las muestras a la <b>misma condición de ensayo estándar (pH 7 y 35 °C)</b> y medir actividad por duplicado.</li>
+                <li>Calcular para cada temperatura de incubación: <code>% Act. remanente = (Act. tras 60 min / Act. inicial T=0) × 100</code>.</li>
+              </ol></li>
+            </ul>
+          </div>
+        </details>
+
+        <details id="mod-p5">
+          <summary><span class="badge">Problema 5</span>Inhibidor reversible de Lip14 (6 µM): inhibición acompetitiva y cálculo de Ki</summary>
+          <div class="ans">
+            <p><b>Datos:</b> Sin inhibidor: KM = 0,30 mM, Vmáx = 60 mM/min. Con 6 µM inhibidor: KM,ap = 0,20 mM, Vmáx,ap = 40 mM/min.</p>
+            <ul>
+              <li><b>a) Tipo de inhibidor y justificación:</b> <b>Inhibidor reversible acompetitivo.</b> Tanto Vmáx como KM disminuyen en la <b>misma proporción</b> (factor 1,5: <code>60/40 = 1,5</code> y <code>0,30/0,20 = 1,5</code>). El inhibidor se une exclusivamente al complejo enzima-sustrato (<code>ES + I ⇌ ESI</code>), reduciendo la fracción activa y desplazando el equilibrio hacia la unión de sustrato.</li>
+              <li><b>b) Cálculo de Ki:</b><br>
+              <code>Vmáx,ap = Vmáx / (1 + [I] / Ki)</code><br>
+              <code>1 + [I] / Ki = Vmáx / Vmáx,ap = 60 / 40 = 1,5</code><br>
+              <code>6 µM / Ki = 1,5 - 1 = 0,5 → <b>Ki = 6 µM / 0,5 = 12 µM</b></code>.</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="next">
+        <button type="button" class="btn" onclick="switchTab('estabilidad')">← pH, Temp y Simulacro</button>
         <button type="button" class="btn" onclick="switchTab('inicio')">Volver al Inicio ⌂</button>
       </div>
     </section>
   </div>
 </div>
-
+   
 <footer>Guía de Estudio · Enzimología Aplicada (Purificación IMAC/SEC, BCA, Cinética scSLAC-ABTS, Inhibición Tripsina-BPTI y Estabilidad).</footer>
 
 <script>
@@ -1599,7 +1747,8 @@ const TAB_THEMES = {
   bca: 'm-esp',
   cinetica: 'm-enz',
   inhibicion: 'm-par',
-  estabilidad: 'm-lip'
+  estabilidad: 'm-lip',
+  modelo: 'm-blue'
 };
 
 function switchTab(tabId) {
